@@ -1,0 +1,3464 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>ANIME GACHA // COLLECTOR PRO — MAX EDITION</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;0,900;1,700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #05070d;
+      --panel-glass: rgba(10, 14, 26, 0.88);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --gold-unique: #ffd166;
+      --cyan-limited: #00f5d4;
+      --pink-limited: #ff2a85;
+      --purple-sr: #c084fc;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: var(--bg-void);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.11) 0%, transparent 42%),
+        radial-gradient(circle at 88% 88%, rgba(244, 63, 94, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 50% 42%, rgba(250, 204, 21, 0.05) 0%, transparent 65%),
+        linear-gradient(180deg, #05070d 0%, #0a0e1a 100%);
+    }
+
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+
+    .cyber-grid {
+      background-size: 44px 44px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+    }
+
+    .glass-panel {
+      background: var(--panel-glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* 3D Card Engine */
+    .card-scene { perspective: 1400px; }
+
+    .card-flipper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .card-flipper.is-flipped { transform: rotateY(180deg); }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .card-front { transform: rotateY(180deg); }
+
+    .card-tilt-wrapper {
+      width: 100%;
+      height: 100%;
+      border-radius: 15px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.1s ease-out, box-shadow 0.25s ease;
+      will-change: transform;
+    }
+
+    .parallax-bg {
+      transition: transform 0.1s ease-out;
+      transform: translate3d(var(--px-bg, 0px), var(--py-bg, 0px), 0px) scale(1.07);
+    }
+
+    .parallax-fg {
+      transition: transform 0.1s ease-out;
+      transform: translate3d(var(--px-fg, 0px), var(--py-fg, 0px), 28px) scale(1.05);
+      filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.7));
+    }
+
+    /* Holographic Foil */
+    .holo-foil {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: 14px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      mix-blend-mode: color-dodge;
+      z-index: 20;
+    }
+
+    .card-tilt-wrapper:hover .holo-foil,
+    .card-tilt-wrapper.active-tilt .holo-foil { opacity: 0.95; }
+
+    .rarity-LIMITED .holo-foil,
+    .rarity-UNIQUE .holo-foil { opacity: 0.7; }
+
+    .rarity-NORMAL .holo-foil {
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.28) 0%, transparent 65%);
+    }
+
+    .rarity-RARE .holo-foil {
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.6) 0%, transparent 62%);
+    }
+
+    .rarity-SR .holo-foil {
+      background:
+        radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(192, 132, 252, 0.75) 0%, transparent 58%),
+        linear-gradient(115deg, transparent 18%, rgba(56, 189, 248, 0.5) 40%, rgba(232, 121, 249, 0.5) 60%, transparent 82%);
+      background-size: 200% 200%;
+      background-position: var(--mx, 50%) var(--my, 50%);
+    }
+
+    .rarity-LIMITED .holo-foil {
+      background:
+        radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.9) 0%, transparent 48%),
+        repeating-linear-gradient(-45deg, rgba(0, 245, 212, 0.45) 0px, rgba(255, 42, 133, 0.45) 12px, rgba(59, 130, 246, 0.45) 24px, rgba(0, 245, 212, 0.45) 36px);
+      background-size: 260% 260%;
+      background-position: calc(var(--mx, 50%) * 1.3) calc(var(--my, 50%) * 1.3);
+    }
+
+    .rarity-UNIQUE .holo-foil {
+      background:
+        radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 250, 210, 0.98) 0%, transparent 52%),
+        conic-gradient(from var(--angle, 45deg) at var(--mx, 50%) var(--my, 50%), #ff0080, #ff8c00, #ffd700, #00ff88, #00e5ff, #8a2be2, #ff0080);
+      filter: contrast(1.3) brightness(1.15);
+      animation: uniqueHoloShift 4s linear infinite;
+    }
+
+    @keyframes uniqueHoloShift {
+      0% { filter: contrast(1.3) brightness(1.15) hue-rotate(0deg); }
+      100% { filter: contrast(1.3) brightness(1.15) hue-rotate(360deg); }
+    }
+
+    .holo-glitter {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: 14px;
+      z-index: 22;
+      mix-blend-mode: screen;
+      opacity: 0;
+      background-image:
+        radial-gradient(circle at 22% 28%, rgba(255,255,255,0.95) 1px, transparent 2px),
+        radial-gradient(circle at 76% 22%, rgba(255,250,180,0.95) 1.3px, transparent 2.5px),
+        radial-gradient(circle at 42% 68%, rgba(0,245,212,0.95) 1px, transparent 2px),
+        radial-gradient(circle at 84% 64%, rgba(255,255,255,0.95) 1.5px, transparent 3px);
+      background-size: 80px 80px;
+      background-position: calc(var(--mx, 50%) * -0.7) calc(var(--my, 50%) * -0.7);
+      transition: opacity 0.22s ease;
+    }
+
+    .rarity-LIMITED .holo-glitter,
+    .rarity-UNIQUE .holo-glitter { opacity: 0.85; }
+
+    .card-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: 14px;
+      z-index: 25;
+      background: radial-gradient(farthest-corner circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.12) 28%, transparent 68%);
+      mix-blend-mode: overlay;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .card-tilt-wrapper:hover .card-glare,
+    .card-tilt-wrapper.active-tilt .card-glare { opacity: 1; }
+
+    /* Rarity Borders */
+    .border-NORMAL { border: 2px solid #475569; box-shadow: 0 10px 22px -6px rgba(0, 0, 0, 0.8); }
+    .border-RARE { border: 2px solid #38bdf8; box-shadow: 0 10px 26px -5px rgba(56, 189, 248, 0.38); }
+    .border-SR { border: 2px solid #a855f7; box-shadow: 0 10px 30px -5px rgba(168, 85, 247, 0.48); }
+    .border-LIMITED { border: 2px solid #00f5d4; box-shadow: 0 0 30px rgba(0, 245, 212, 0.5), 0 0 50px rgba(255, 42, 133, 0.28); }
+    .border-UNIQUE {
+      border: 2.5px solid #ffd166;
+      box-shadow: 0 0 40px rgba(255, 209, 102, 0.85), 0 0 75px rgba(255, 0, 128, 0.5);
+      animation: uniquePulse 2.4s infinite alternate ease-in-out;
+    }
+
+    @keyframes uniquePulse {
+      0% { box-shadow: 0 0 28px rgba(255, 209, 102, 0.7), 0 0 55px rgba(255, 0, 128, 0.4); }
+      100% { box-shadow: 0 0 48px rgba(255, 209, 102, 1), 0 0 90px rgba(0, 245, 212, 0.65); }
+    }
+
+    /* PSA Slab */
+    .psa-slab {
+      padding: 6px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(148, 163, 184, 0.08) 40%, rgba(255, 255, 255, 0.16));
+      border: 1.5px solid rgba(255, 255, 255, 0.36);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.45), 0 14px 32px rgba(0, 0, 0, 0.88);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .psa-slab.slab-BLACK_LABEL {
+      background: linear-gradient(145deg, rgba(250, 204, 21, 0.48), rgba(8, 8, 12, 0.94) 45%, rgba(250, 204, 21, 0.42));
+      border: 2px solid #fde047;
+      box-shadow: 0 0 38px rgba(250, 204, 21, 0.58), inset 0 0 14px rgba(250, 204, 21, 0.42);
+    }
+
+    .slab-header-label {
+      border-radius: 10px;
+      padding: 4px 7px;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      line-height: 1.15;
+    }
+
+    .slab-label-PSA {
+      background: linear-gradient(90deg, #991b1b, #dc2626 50%, #991b1b);
+      border: 1px solid #fca5a5;
+      color: #ffffff;
+    }
+
+    .slab-label-BLACK_LABEL {
+      background: linear-gradient(90deg, #09090b, #18181b 50%, #09090b);
+      border: 1px solid #facc15;
+      color: #fde047;
+      text-shadow: 0 0 8px rgba(250, 204, 21, 0.85);
+    }
+
+    .laser-scan-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #00f5d4, #ffffff, #00f5d4, transparent);
+      box-shadow: 0 0 18px #00f5d4, 0 0 35px #00f5d4;
+      z-index: 40;
+      animation: laserSweep 1.1s infinite alternate ease-in-out;
+    }
+
+    @keyframes laserSweep {
+      0% { top: 4%; }
+      100% { top: 94%; }
+    }
+
+    /* Pack & Animations */
+    .corner-peek-flap {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: var(--peek-size, 0px);
+      height: var(--peek-size, 0px);
+      background: linear-gradient(225deg, rgba(15, 23, 42, 0.96) 48%, var(--peek-glow, #38bdf8) 50%, rgba(255, 255, 255, 0.94) 53%, #1e293b 100%);
+      box-shadow: -6px 6px 16px rgba(0, 0, 0, 0.78);
+      border-bottom-left-radius: 14px;
+      z-index: 30;
+      pointer-events: none;
+      transition: width 0.07s ease-out, height 0.07s ease-out;
+    }
+
+    .booster-pack {
+      position: relative;
+      width: 245px;
+      height: 364px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #12172a 0%, #0a0d18 48%, #1c1230 100%);
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+      overflow: hidden;
+    }
+
+    .pack-aura-NORMAL { border-color: rgba(56, 189, 248, 0.65); box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85), 0 0 28px rgba(56, 189, 248, 0.35); }
+    .pack-aura-SR { border-color: rgba(192, 132, 252, 0.85); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 38px rgba(192, 132, 252, 0.55); }
+    .pack-aura-LIMITED { border-color: #00f5d4; box-shadow: 0 20px 55px rgba(0, 0, 0, 0.9), 0 0 48px rgba(0, 245, 212, 0.7), 0 0 75px rgba(255, 42, 133, 0.4); }
+    .pack-aura-UNIQUE {
+      border-color: #ffd166;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.95), 0 0 60px rgba(255, 209, 102, 0.9), 0 0 95px rgba(255, 0, 128, 0.65);
+      animation: uniquePulse 1.2s infinite alternate;
+    }
+
+    .pack-crimp {
+      height: 22px;
+      width: 100%;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.07) 0px, rgba(255,255,255,0.07) 3px, rgba(0,0,0,0.4) 3px, rgba(0,0,0,0.4) 6px);
+    }
+
+    .tear-zone {
+      position: absolute;
+      top: 46px;
+      left: 0;
+      right: 0;
+      height: 38px;
+      cursor: ew-resize;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+    }
+
+    .tear-track { width: 100%; height: 4px; background: rgba(255, 255, 255, 0.16); position: relative; }
+    .tear-progress { height: 100%; width: 0%; border-radius: 4px; }
+
+    .pack-shaking, .box-shaking { animation: packShake 0.24s infinite ease-in-out; }
+    .pack-fakeout-surge { animation: fakeoutSurge 0.62s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards; }
+
+    @keyframes packShake {
+      0%, 100% { transform: rotate(0deg) scale(1.03); }
+      25% { transform: rotate(-3.5deg) scale(1.05); }
+      75% { transform: rotate(3.5deg) scale(1.05); }
+    }
+
+    @keyframes fakeoutSurge {
+      0% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+      35% { transform: scale(0.92) rotate(-4deg); filter: brightness(2.6); }
+      70% { transform: scale(1.14) rotate(3deg); filter: brightness(1.85); }
+      100% { transform: scale(1.05) rotate(0deg); filter: brightness(1); }
+    }
+
+    .glass-crack-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.92) 0%, transparent 70%);
+      animation: crackFlash 0.42s ease-out forwards;
+    }
+
+    @keyframes crackFlash {
+      0% { opacity: 1; transform: scale(0.8); }
+      100% { opacity: 0; transform: scale(1.35); }
+    }
+
+    #cinematic-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: radial-gradient(circle at center, rgba(10, 13, 24, 0.94) 0%, rgba(2, 3, 8, 0.99) 100%);
+      backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #cinematic-stage.active { display: flex; }
+
+    .god-rays {
+      position: absolute;
+      width: 190vmax;
+      height: 190vmax;
+      background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.13) 0deg 4deg, transparent 4deg 14deg);
+      animation: spinRays 12s linear infinite;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .god-rays.unique-rays {
+      background: repeating-conic-gradient(from 0deg, rgba(255, 215, 0, 0.32) 0deg 3deg, rgba(255, 0, 128, 0.15) 3deg 6deg, transparent 6deg 14deg);
+      animation-duration: 8s;
+    }
+
+    .god-rays.limited-rays {
+      background: repeating-conic-gradient(from 0deg, rgba(0, 245, 212, 0.26) 0deg 3deg, rgba(56, 189, 248, 0.13) 3deg 6deg, transparent 6deg 14deg);
+      animation-duration: 10s;
+    }
+
+    @keyframes spinRays { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .magic-ring {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 255, 255, 0.42);
+      box-shadow: 0 0 45px currentColor, inset 0 0 45px currentColor;
+      animation: spinRays 5.5s linear infinite reverse;
+      pointer-events: none;
+    }
+
+    .card-charging { animation: chargeTremble 0.065s infinite alternate ease-in-out; }
+    @keyframes chargeTremble {
+      0% { transform: scale(1.08) translate(-3px, 2px) rotate(-1.7deg); }
+      100% { transform: scale(1.14) translate(3px, -2px) rotate(1.7deg); }
+    }
+
+    .card-slam-impact { animation: slamImpact 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes slamImpact {
+      0% { transform: scale(2.5) rotate(-9deg); opacity: 0.3; filter: brightness(3.4); }
+      45% { transform: scale(0.91) rotate(1.6deg); opacity: 1; filter: brightness(1.7); }
+      75% { transform: scale(1.05) rotate(-0.5deg); filter: brightness(1.12); }
+      100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+    }
+
+    .shockwave-ring {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 90;
+      transform: translate(-50%, -50%) scale(0);
+      animation: shockwaveExpand 0.72s cubic-bezier(0.12, 0.8, 0.25, 1) forwards;
+    }
+
+    @keyframes shockwaveExpand {
+      0% { width: 40px; height: 40px; opacity: 1; border-width: 12px; transform: translate(-50%, -50%) scale(0.2); }
+      100% { width: 100vmax; height: 100vmax; opacity: 0; border-width: 1px; transform: translate(-50%, -50%) scale(1); }
+    }
+
+    .mega-shake { animation: megaShake 0.65s cubic-bezier(.36,.07,.19,.97) both; }
+    @keyframes megaShake {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      10% { transform: translate3d(-13px, 9px, 0) rotate(-1.1deg); }
+      20% { transform: translate3d(15px, -11px, 0) rotate(1.3deg); }
+      30% { transform: translate3d(-16px, -7px, 0) rotate(-1.3deg); }
+      40% { transform: translate3d(13px, 11px, 0) rotate(0.9deg); }
+      50% { transform: translate3d(-11px, 7px, 0) rotate(-0.7deg); }
+      65% { transform: translate3d(9px, -6px, 0) rotate(0.5deg); }
+      80% { transform: translate3d(-6px, 4px, 0) rotate(0deg); }
+    }
+
+    .pedestal-spotlight {
+      background: conic-gradient(from 160deg at 50% 0%, transparent 0deg, rgba(255, 224, 130, 0.18) 20deg, transparent 40deg);
+      pointer-events: none;
+    }
+
+    #flash-overlay {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      opacity: 0;
+      transition: opacity 0.5s ease-out;
+    }
+
+    .serial-badge {
+      background: rgba(6, 8, 14, 0.9);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      letter-spacing: 0.04em;
+    }
+    .serial-UNIQUE { background: linear-gradient(90deg, #78350f, #b45309, #78350f); border: 1px solid #fde047; color: #fef08a; text-shadow: 0 0 8px rgba(253, 224, 71, 0.9); }
+    .serial-LIMITED { background: linear-gradient(90deg, #0f172a, #134e4a, #0f172a); border: 1px solid #2dd4bf; color: #99f6e4; text-shadow: 0 0 8px rgba(45, 212, 191, 0.8); }
+
+    /* Progress bars & UI polish */
+    .progress-bar {
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.9);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Achievement toast special */
+    .ach-toast {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.97), rgba(30, 20, 50, 0.97));
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      box-shadow: 0 0 30px rgba(250, 204, 21, 0.25);
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 9999px; }
+
+    /* Skip animation mode */
+    .skip-anim .card-flipper { transition: none !important; }
+    .skip-anim .card-slam-impact { animation: none !important; transform: scale(1) !important; }
+
+    /* Mobile safe areas */
+    @supports (padding: max(0px)) {
+      header { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+    }
+  </style>
+</head>
+<body class="cyber-grid selection:bg-indigo-500 selection:text-white">
+
+  <canvas id="particle-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+  <div id="flash-overlay"></div>
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none max-w-[min(360px,92vw)]"></div>
+
+  <div id="app-wrapper" class="min-h-screen flex flex-col">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-white/10 px-3 sm:px-5 py-2.5">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-indigo-600 to-rose-500 flex items-center justify-center shadow-lg shadow-indigo-500/35 font-black text-base">
+            ✦
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h1 class="font-black tracking-wider text-xs sm:text-sm bg-clip-text text-transparent bg-gradient-to-r from-white via-cyan-200 to-amber-200">
+                ANIME GACHA // PRO
+              </h1>
+              <span class="hidden sm:inline-flex px-1.5 py-0.5 rounded text-[9px] font-mono-code font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">v2.0 MAX</span>
+            </div>
+            <p class="text-[10px] text-slate-400 hidden sm:block">Gacha • Blindbox • PSA 10 • Đấu Giá AI • Thành Tựu</p>
+          </div>
+        </div>
+
+        <nav class="flex items-center bg-slate-950/90 p-1 rounded-xl border border-white/10 overflow-x-auto max-w-full gap-0.5">
+          <button onclick="switchTab('summon')" id="tab-btn-summon" class="tab-btn px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all bg-indigo-600 text-white shadow-md whitespace-nowrap">
+            ✨ Triệu Hồi
+          </button>
+          <button onclick="switchTab('blindbox')" id="tab-btn-blindbox" class="tab-btn px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-slate-400 hover:text-white transition-all whitespace-nowrap">
+            📦 Blindbox
+          </button>
+          <button onclick="switchTab('grading')" id="tab-btn-grading" class="tab-btn px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-slate-400 hover:text-white transition-all whitespace-nowrap">
+            🔬 PSA
+          </button>
+          <button onclick="switchTab('auction')" id="tab-btn-auction" class="tab-btn px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-slate-400 hover:text-white transition-all whitespace-nowrap">
+            🔨 Đấu Giá
+          </button>
+          <button onclick="switchTab('vault')" id="tab-btn-vault" class="tab-btn px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-slate-400 hover:text-white transition-all flex items-center gap-1 whitespace-nowrap">
+            <span>🏆 Kho</span>
+            <span id="nav-owned-count" class="font-mono-code text-[10px] px-1.5 rounded bg-white/10 text-slate-200">0</span>
+          </button>
+          <button onclick="switchTab('studio')" id="tab-btn-studio" class="tab-btn px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-slate-400 hover:text-white transition-all whitespace-nowrap">
+            🎨 Studio
+          </button>
+          <button onclick="switchTab('achievements')" id="tab-btn-achievements" class="tab-btn px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-slate-400 hover:text-white transition-all whitespace-nowrap">
+            🏅 TT
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <div class="flex items-center gap-2 bg-slate-950/90 border border-white/10 rounded-xl px-2.5 py-1 text-[11px]">
+            <div class="flex items-center gap-1" title="Vé Thường">
+              <span>🎫</span>
+              <span id="ui-normal-tickets" class="font-mono-code font-bold text-sky-300">20</span>
+            </div>
+            <span class="text-slate-700">|</span>
+            <div class="flex items-center gap-1" title="Vé Giới Hạn">
+              <span>🎟️</span>
+              <span id="ui-limited-tickets" class="font-mono-code font-bold text-rose-300">15</span>
+            </div>
+            <span class="text-slate-700">|</span>
+            <div class="flex items-center gap-1" title="Bụi Ánh Sao">
+              <span>✨</span>
+              <span id="ui-stardust" class="font-mono-code font-bold text-amber-300">500</span>
+            </div>
+          </div>
+
+          <button onclick="claimDailyLogin()" id="header-daily-btn" class="px-2 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/30 text-cyan-200 text-[11px] font-bold transition" title="Điểm danh">
+            🎁 Ngày
+          </button>
+
+          <button onclick="toggleSandboxMode()" id="sandbox-btn" class="px-2.5 py-1.5 rounded-xl border text-[11px] font-bold transition flex items-center gap-1 bg-slate-900/90 border-white/15 text-slate-300 hover:border-amber-400/50" title="Sandbox Mode">
+            <span id="sandbox-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+            <span>Sandbox: <b id="sandbox-label">TẮT</b></span>
+          </button>
+
+          <div class="flex items-center gap-1 bg-slate-950/90 border border-white/10 rounded-xl px-2 py-1">
+            <button onclick="toggleSkipAnim()" id="skip-btn" class="px-1.5 py-0.5 rounded text-[10px] font-mono-code font-bold text-slate-400 hover:text-amber-300 transition" title="Bỏ qua animation">
+              ⏩
+            </button>
+            <button onclick="toggleBGM()" id="bgm-btn" class="px-1.5 py-0.5 rounded text-[10px] font-mono-code font-bold text-slate-400 hover:text-cyan-300 transition" title="Nhạc nền">
+              🎵
+            </button>
+            <button onclick="toggleMute()" id="mute-btn" class="w-6 h-6 rounded hover:bg-slate-800 flex items-center justify-center text-xs transition">
+              🔊
+            </button>
+            <input type="range" id="volume-slider" min="0" max="100" value="80" oninput="handleVolumeChange(this.value)"
+              class="hidden xl:block w-12 h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-cyan-400" />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- TAB 1: SUMMON -->
+    <main id="view-summon" class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 flex flex-col items-center">
+
+      <div class="w-full max-w-4xl mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3">
+          <div class="flex items-center gap-1.5 bg-slate-950/85 p-1 rounded-2xl border border-white/10">
+            <button onclick="selectBanner('LIMITED_BANNER')" id="banner-tab-LIMITED_BANNER" class="px-3.5 py-2 rounded-xl text-xs font-black transition bg-gradient-to-r from-amber-500 to-rose-500 text-slate-950 shadow-lg">
+              🔥 Banner Giới Hạn
+            </button>
+            <button onclick="selectBanner('STANDARD_BANNER')" id="banner-tab-STANDARD_BANNER" class="px-3.5 py-2 rounded-xl text-xs font-bold transition text-slate-400 hover:text-white">
+              🌌 Banner Thường
+            </button>
+          </div>
+
+          <div class="flex gap-2">
+            <button onclick="openShopModal()" class="px-3.5 py-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-amber-200 text-xs font-mono-code font-bold transition">
+              🛒 Shop
+            </button>
+            <button onclick="openLedgerModal()" class="px-3.5 py-1.5 rounded-full bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/35 text-teal-200 text-xs font-mono-code font-bold transition">
+              📊 <span id="active-limited-summary">Còn 1 thẻ 1/1</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-4 sm:p-5 border border-amber-400/25 relative overflow-hidden">
+          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 relative z-10">
+            <div>
+              <div class="flex items-center gap-2 mb-1 flex-wrap">
+                <span id="banner-badge" class="px-2.5 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-300 font-mono-code text-[10px] font-bold">
+                  RATE-UP • 50/50
+                </span>
+                <span id="banner-guarantee-pill" class="px-2.5 py-0.5 rounded-md bg-rose-500/20 border border-rose-400/40 text-rose-200 font-mono-code text-[10px] font-bold">
+                  🎲 50/50
+                </span>
+              </div>
+              <h2 id="banner-title" class="text-lg sm:text-2xl font-black text-white">
+                Nhật Thực Vĩnh Hằng // AMATERASU (1/1) & KAGURA
+              </h2>
+              <p id="banner-desc" class="text-xs text-slate-300 mt-1 max-w-xl">
+                Tăng tỷ lệ <span class="text-amber-300 font-bold">AMATERASU (1/1)</span> & <span class="text-teal-300 font-bold">KAGURA</span>. Soft Pity từ <b class="text-white">65</b>, Hard Pity <b class="text-white">80</b>.
+              </p>
+            </div>
+
+            <div class="w-full md:w-64 bg-slate-950/85 rounded-2xl p-3.5 border border-white/10 shrink-0">
+              <div class="flex justify-between items-center text-xs mb-1.5">
+                <span class="text-slate-400 font-semibold">Bảo Hiểm (Pity):</span>
+                <span class="font-mono-code font-black text-amber-300"><span id="ui-pity-count">0</span> / 80</span>
+              </div>
+              <div class="progress-bar mb-1.5">
+                <div id="ui-pity-bar" class="progress-fill bg-gradient-to-r from-cyan-400 via-amber-400 to-rose-500" style="width: 0%"></div>
+              </div>
+              <div class="flex justify-between text-[10px] font-mono-code text-slate-400">
+                <span>Soft Pity: 65+</span>
+                <span id="ui-soft-pity-status" class="text-emerald-400">Tỷ lệ chuẩn</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PACK STAGE -->
+      <div id="pack-stage" class="flex flex-col items-center justify-center my-1">
+        <div id="pack-aura-hint" class="mb-3 px-3.5 py-1 rounded-full text-[11px] font-mono-code font-bold border bg-sky-500/10 border-sky-400/30 text-sky-300 transition-all">
+          ✨ SẴN SÀNG TRIỆU HỒI
+        </div>
+
+        <div id="booster-pack" class="booster-pack pack-aura-NORMAL select-none">
+          <div class="pack-crimp"></div>
+          <div id="tear-zone" class="tear-zone" title="Kéo ngang để rạch gói">
+            <div class="tear-track">
+              <div id="tear-progress" class="tear-progress bg-gradient-to-r from-cyan-400 via-fuchsia-500 to-amber-300"></div>
+            </div>
+            <div id="tear-handle" class="absolute left-2 w-7 h-7 rounded-full bg-white text-slate-950 font-black text-xs flex items-center justify-center shadow-lg shadow-cyan-400/60 pointer-events-none">
+              ✂
+            </div>
+          </div>
+
+          <div class="px-5 pt-14 pb-4 h-[calc(100%-44px)] flex flex-col justify-between relative">
+            <div class="flex justify-between items-start z-10">
+              <span id="pack-series-tag" class="font-mono-code text-[10px] px-2 py-0.5 rounded bg-white/10 text-amber-200 border border-white/15">
+                LIMITED RATE-UP
+              </span>
+              <span class="font-mono-code text-[10px] text-cyan-300 font-bold">5 CARDS</span>
+            </div>
+
+            <div class="my-auto flex flex-col items-center text-center z-10">
+              <div class="w-24 h-24 p-4 rounded-full bg-gradient-to-tr from-indigo-600/30 via-fuchsia-500/30 to-amber-400/30 border border-white/20 flex items-center justify-center relative">
+                <div class="absolute inset-2 rounded-full border border-dashed border-amber-300/40 animate-spin" style="animation-duration: 14s;"></div>
+                <span class="text-4xl filter drop-shadow-[0_0_15px_rgba(255,209,102,0.9)]">⚔️</span>
+              </div>
+              <div class="mt-3 font-black text-xl tracking-widest text-white">CELESTIAL</div>
+              <div class="text-[11px] font-mono-code tracking-[0.22em] text-cyan-300 uppercase">ARCHIVE PRO</div>
+            </div>
+
+            <div class="z-10 bg-black/55 rounded-xl p-2.5 border border-white/10 text-[10px] font-mono-code space-y-1">
+              <div class="flex justify-between"><span class="text-amber-300 font-bold">★ 1/1 UNIQUE</span><span class="text-amber-200">~1.6%</span></div>
+              <div class="flex justify-between"><span class="text-teal-300 font-bold">◆ LIMITED</span><span class="text-teal-200">~11%</span></div>
+              <div class="flex justify-between"><span class="text-purple-300">● SR / RARE</span><span class="text-slate-300">~87%</span></div>
+            </div>
+          </div>
+          <div class="pack-crimp absolute bottom-0"></div>
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <button onclick="initiateSummon(1)" class="px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-white font-black text-xs sm:text-sm transition active:scale-95 flex items-center gap-2">
+            <span>⚡ x1</span>
+            <span class="font-mono-code text-cyan-300 bg-black/40 px-2 py-0.5 rounded-lg text-xs">1 <span class="banner-ticket-icon">🎟️</span></span>
+          </button>
+          <button onclick="initiateSummon(5)" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white font-black text-xs sm:text-sm shadow-xl shadow-purple-600/30 transition active:scale-95 flex items-center gap-2">
+            <span>🔥 x5</span>
+            <span class="font-mono-code text-amber-200 bg-black/35 px-2 py-0.5 rounded-lg text-xs">5 <span class="banner-ticket-icon">🎟️</span></span>
+          </button>
+          <button onclick="initiateSummon(10)" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 hover:from-amber-400 hover:to-rose-500 text-slate-950 font-black text-xs sm:text-sm shadow-xl shadow-amber-500/30 transition active:scale-95 flex items-center gap-2">
+            <span>👑 x10</span>
+            <span class="font-mono-code text-white bg-black/50 px-2 py-0.5 rounded-lg text-xs">10 <span class="banner-ticket-icon">🎟️</span></span>
+          </button>
+        </div>
+
+        <div class="mt-3 flex flex-wrap items-center justify-center gap-2 text-[11px]">
+          <span class="text-slate-400">Đổi nhanh:</span>
+          <button onclick="quickExchangeTicket('NORMAL', 35)" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-sky-400/30 text-sky-300 font-mono-code font-bold transition">+1 🎫 (35✨)</button>
+          <button onclick="quickExchangeTicket('LIMITED', 65)" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-rose-400/30 text-rose-300 font-mono-code font-bold transition">+1 🎟️ (65✨)</button>
+        </div>
+      </div>
+
+      <!-- REVEAL STAGE -->
+      <div id="reveal-stage" class="hidden w-full flex-col items-center">
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-4">
+          <div id="pack-aura-banner" class="px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase border">
+            Rê góc phải trên để hé nhìn, hoặc bấm để lật!
+          </div>
+          <div id="dissolve-summary-badge" class="hidden px-3.5 py-1.5 rounded-full text-xs font-mono-code font-bold bg-amber-500/15 border border-amber-400/40 text-amber-200">
+            ✨ Phân giải: +0
+          </div>
+        </div>
+
+        <div id="pack-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4 w-full max-w-6xl justify-items-center"></div>
+
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <button id="btn-flip-all" onclick="flipAllCards()" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm shadow-lg shadow-amber-500/25 transition active:scale-95">
+            ✨ Lật Tất Cả
+          </button>
+          <button id="btn-next-pack" onclick="resetToPackStage()" class="hidden px-7 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-black text-sm shadow-lg shadow-indigo-500/30 transition active:scale-95">
+            🎴 Quay Tiếp
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 2: BLINDBOX -->
+    <section id="view-blindbox" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+      <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-cyan-400/25 mb-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-mono-code text-[10px] font-bold">ICHIBAN KUJI</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-300 font-mono-code text-[10px] font-bold">CÓ ÍT NHẤT 1 LIMITED/1/1</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-white">Khui Thùng Blindbox</h2>
+            <p class="text-xs text-slate-300 mt-1">9 hộp mù. 2 lượt Lắc Thử miễn phí. Hộp cuối tặng <b class="text-amber-300">LAST ONE</b>!</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div class="px-3.5 py-2 rounded-2xl bg-slate-950/85 border border-white/10 text-xs">
+              <span class="text-slate-400">Lắc thử:</span>
+              <span id="ui-blindbox-shakes" class="font-mono-code font-black text-cyan-300 ml-1">2 / 2</span>
+            </div>
+            <button onclick="resetBlindboxTray(true)" class="px-4 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-white font-bold text-xs transition">
+              🔄 Đổi Khay (50✨)
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="blindbox-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto"></div>
+    </section>
+
+    <!-- TAB 3: GRADING -->
+    <section id="view-grading" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 glass-panel rounded-3xl p-6 border border-emerald-400/25 flex flex-col items-center text-center">
+          <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 font-mono-code text-[10px] font-bold mb-2">PSA / BGS LAB</span>
+          <h2 class="text-xl font-black text-white">Máy Quét Thẩm Định</h2>
+          <p class="text-xs text-slate-400 mt-1 mb-5">4 chỉ số: Centering • Corners • Edges • Surface</p>
+          <div id="grading-scanner-stage" class="relative w-[220px] h-[320px] rounded-2xl bg-slate-950/90 border-2 border-dashed border-white/20 flex items-center justify-center overflow-hidden mb-5">
+            <div class="text-slate-500 text-xs px-4">Chọn thẻ chưa ép vỉ bên phải</div>
+          </div>
+          <div id="grading-subgrades-box" class="hidden w-full bg-slate-950/80 rounded-2xl p-3 border border-white/10 mb-4 text-xs font-mono-code"></div>
+          <button id="btn-run-grading" onclick="runCardGrading()" disabled class="w-full py-3.5 rounded-2xl bg-slate-800 text-slate-500 font-black text-sm transition cursor-not-allowed">
+            🔬 Quét & Đóng Slab (100✨)
+          </button>
+        </div>
+        <div class="lg:col-span-7 glass-panel rounded-3xl p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-lg font-black text-white">Thẻ Chưa Thẩm Định</h3>
+              <p class="text-xs text-slate-400">Ưu tiên 1/1 & Limited để săn <span class="text-yellow-300 font-bold">BGS 10 BLACK LABEL</span></p>
+            </div>
+            <span id="ungraded-count-badge" class="font-mono-code text-xs px-3 py-1 rounded-full bg-white/10 text-slate-200">0 thẻ</span>
+          </div>
+          <div id="ungraded-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 max-h-[480px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: AUCTION -->
+    <section id="view-auction" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+      <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-rose-400/25 mb-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-md bg-rose-500/20 border border-rose-400/40 text-rose-300 font-mono-code text-[10px] font-bold">LIVE BOT COLLECTORS</span>
+            <h2 class="text-xl sm:text-2xl font-black text-white mt-1">Sàn Đấu Giá AI</h2>
+            <p class="text-xs text-slate-300 mt-1">Whale_Akira • Kuro_Sniper • Hunter_Mina — AI 100% offline</p>
+          </div>
+          <div class="flex items-center gap-2 bg-slate-950/85 p-1.5 rounded-2xl border border-white/10 shrink-0">
+            <button onclick="switchAuctionSubMode('BUY')" id="auc-sub-BUY" class="px-4 py-2 rounded-xl text-xs font-black bg-rose-600 text-white transition">🔨 Săn Thẻ</button>
+            <button onclick="switchAuctionSubMode('SELL')" id="auc-sub-SELL" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition">💰 Ký Gửi</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="auction-buy-view" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 glass-panel rounded-3xl p-6 border border-amber-400/30 flex flex-col items-center">
+          <div class="w-full flex items-center justify-between mb-3">
+            <span class="font-mono-code text-xs font-bold text-amber-300">PHIÊN HIỆN TẠI</span>
+            <span id="auction-timer-pill" class="font-mono-code text-sm font-black px-3 py-1 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-300">⏱ 30s</span>
+          </div>
+          <div id="auction-lot-card-slot" class="w-[225px] h-[335px] my-2"></div>
+          <div id="auction-lot-meta" class="text-center mt-2"></div>
+        </div>
+        <div class="lg:col-span-7 glass-panel rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="grid grid-cols-2 gap-3 mb-4">
+              <div class="p-4 rounded-2xl bg-slate-950/80 border border-white/10">
+                <div class="text-[11px] text-slate-400">Giá Cao Nhất</div>
+                <div class="text-2xl font-mono-code font-black text-amber-300 mt-0.5"><span id="auc-current-bid">200</span> ✨</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-950/80 border border-white/10">
+                <div class="text-[11px] text-slate-400">Người Giữ</div>
+                <div id="auc-highest-bidder" class="text-base font-mono-code font-black text-cyan-300 mt-1.5 truncate">Khởi điểm</div>
+              </div>
+            </div>
+            <div class="mb-4">
+              <div class="text-xs font-bold text-slate-300 mb-2">Diễn biến:</div>
+              <div id="auc-bid-feed" class="h-44 overflow-y-auto rounded-2xl bg-slate-950/85 border border-white/10 p-3 space-y-2 text-xs font-mono-code"></div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="btn-place-bid" onclick="playerPlaceBid(30)" class="flex-1 py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-500 to-rose-600 hover:from-amber-400 hover:to-rose-500 text-slate-950 font-black text-sm shadow-lg transition active:scale-95">🔨 +30✨</button>
+            <button id="btn-place-big-bid" onclick="playerPlaceBid(100)" class="py-3.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-sm shadow-lg transition active:scale-95">⚡ +100✨</button>
+            <button onclick="spawnNewBotAuctionLot()" class="py-3.5 px-4 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-slate-200 font-bold text-xs transition">⏭ Mới</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="auction-sell-view" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 glass-panel rounded-3xl p-6">
+          <h3 class="text-lg font-black text-white mb-1">Chọn Thẻ Ký Gửi</h3>
+          <p class="text-xs text-slate-400 mb-4">Bot AI định giá theo rarity + grade + serial đẹp.</p>
+          <div id="consign-inventory-grid" class="grid grid-cols-2 gap-3 max-h-[440px] overflow-y-auto pr-1"></div>
+        </div>
+        <div class="lg:col-span-7 glass-panel rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-lg font-black text-white">Sàn Ký Gửi Của Bạn</h3>
+              <span id="consign-timer" class="font-mono-code text-xs font-bold px-3 py-1 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Chờ ký gửi</span>
+            </div>
+            <div id="consign-live-feed" class="h-64 overflow-y-auto rounded-2xl bg-slate-950/85 border border-white/10 p-4 space-y-2 text-xs font-mono-code">
+              <div class="text-slate-500">Chọn thẻ bên trái để mở phiên bán...</div>
+            </div>
+          </div>
+          <button id="btn-accept-consign-offer" onclick="acceptConsignOffer()" disabled class="mt-4 w-full py-3.5 rounded-2xl bg-slate-800 text-slate-500 font-black text-sm transition cursor-not-allowed">
+            💰 Chốt Bán
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: VAULT -->
+    <section id="view-vault" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+      <div class="mb-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="font-mono-code text-[10px] text-amber-300 font-bold uppercase tracking-widest">HALL OF FAME</span>
+            <h2 class="text-xl sm:text-2xl font-black text-white">Tủ Trưng Bày</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="openHistoryModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-xs font-bold text-white transition">📜 Lịch Sử</button>
+            <button onclick="openLedgerModal()" class="px-3.5 py-2 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/35 text-xs font-bold text-teal-200 transition">📊 Sổ 1/1</button>
+          </div>
+        </div>
+        <div id="showcase-pedestals" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+      </div>
+
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 pt-6 border-t border-white/10">
+        <div>
+          <h3 class="text-xl font-black text-white">Kho Thẻ (<span id="vault-total-badge">0</span>)</h3>
+          <p class="text-xs text-slate-400">Di chuột nghiêng thẻ. Bấm xem chi tiết / gắn tủ.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button onclick="setCollectionFilter('ALL')" id="filter-ALL" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-950 transition">Tất cả</button>
+          <button onclick="setCollectionFilter('GRADED')" id="filter-GRADED" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 transition">🔬 Slab</button>
+          <button onclick="setCollectionFilter('UNIQUE')" id="filter-UNIQUE" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 transition">★ 1/1</button>
+          <button onclick="setCollectionFilter('LIMITED')" id="filter-LIMITED" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-500/15 text-teal-300 border border-teal-500/30 transition">◆ Limited</button>
+          <button onclick="setCollectionFilter('SR')" id="filter-SR" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-500/15 text-purple-300 border border-purple-500/30 transition">● SR</button>
+          <button onclick="setCollectionFilter('RARE')" id="filter-RARE" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30 transition">Rare</button>
+          <button onclick="setCollectionFilter('NORMAL')" id="filter-NORMAL" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 border border-white/10 transition">Thường</button>
+        </div>
+      </div>
+
+      <div id="collection-empty" class="hidden glass-panel rounded-3xl p-12 text-center my-6">
+        <div class="text-5xl mb-3">📭</div>
+        <h3 class="text-lg font-bold text-white">Chưa có thẻ</h3>
+        <button onclick="switchTab('summon')" class="mt-4 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition">Triệu Hồi Ngay</button>
+      </div>
+      <div id="collection-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5"></div>
+    </section>
+
+    <!-- TAB 6: STUDIO -->
+    <section id="view-studio" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 glass-panel rounded-3xl p-6">
+          <h2 class="text-xl font-black text-white mb-1">🎨 Xưởng Chế Tạo Thẻ</h2>
+          <p class="text-xs text-slate-400 mb-5">Thêm nhân vật anime vào bể quay, set supply & voice.</p>
+          <form id="custom-card-form" onsubmit="handleCreateCustomCard(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">Tên Nhân Vật *</label>
+                <input type="text" id="inp-card-name" required placeholder="VD: GOJO SATORU // VÔ HẠN"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">Danh Hiệu</label>
+                <input type="text" id="inp-card-title" placeholder="VD: Lục Nhãn • Hư Thức Tử"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Câu Thoại Triệu Hồi</label>
+              <input type="text" id="inp-card-quote" placeholder='VD: "Trên trời dưới đất, chỉ mình ta độc tôn!"'
+                class="w-full px-3.5 py-2 rounded-xl bg-slate-950/80 border border-white/15 text-xs italic text-amber-200 focus:outline-none focus:border-amber-400" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">Độ Hiếm *</label>
+                <select id="inp-card-rarity" onchange="handleRaritySelectChange()"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-white/15 text-sm text-white focus:outline-none focus:border-cyan-400">
+                  <option value="UNIQUE">★ ĐỘC NHẤT (1/1)</option>
+                  <option value="LIMITED" selected>◆ LIMITED</option>
+                  <option value="SR">● SR</option>
+                  <option value="RARE">◆ RARE</option>
+                  <option value="NORMAL">○ THƯỜNG</option>
+                </select>
+              </div>
+              <div id="supply-input-wrapper">
+                <label class="block text-xs font-bold text-teal-300 mb-1">Max Supply</label>
+                <input type="number" id="inp-card-supply" min="1" max="999" value="10"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-teal-500/40 text-sm font-mono-code text-teal-200" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3 rounded-2xl border border-dashed border-white/20 bg-slate-950/50">
+                <label class="block text-xs font-bold text-cyan-300 mb-1">1. Ảnh (PNG/JPG/WEBP)</label>
+                <input type="file" accept="image/*" onchange="handleMainImageUpload(event)"
+                  class="text-[11px] text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-indigo-600 file:text-white cursor-pointer w-full" />
+              </div>
+              <div class="p-3 rounded-2xl border border-dashed border-rose-400/25 bg-slate-950/50">
+                <label class="block text-xs font-bold text-rose-300 mb-1">2. Voice (.MP3/.WAV)</label>
+                <input type="file" accept="audio/*" onchange="handleVoiceUpload(event)"
+                  class="text-[11px] text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-rose-600 file:text-white cursor-pointer w-full" />
+              </div>
+            </div>
+            <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-teal-500 to-indigo-600 hover:from-teal-400 hover:to-indigo-500 text-white font-black text-sm shadow-lg transition">
+              ➕ Thêm Vào Bể Quay
+            </button>
+          </form>
+        </div>
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <div class="glass-panel rounded-3xl p-6">
+            <h3 class="text-lg font-black text-white mb-2">💾 Sao Lưu & Reset</h3>
+            <p class="text-xs text-slate-400 mb-4">Dữ liệu lưu IndexedDB + localStorage fallback.</p>
+            <div class="space-y-2.5">
+              <button onclick="exportSaveData()" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-white text-xs font-bold flex items-center justify-between transition">
+                <span>📤 Xuất .JSON</span><span class="font-mono-code text-slate-400">EXPORT</span>
+              </button>
+              <label class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-white text-xs font-bold flex items-center justify-between transition cursor-pointer">
+                <span>📥 Nhập .JSON</span><span class="font-mono-code text-slate-400">IMPORT</span>
+                <input type="file" accept=".json" onchange="importSaveData(event)" class="hidden" />
+              </label>
+              <button onclick="openResetConfirmModal()" class="w-full py-3 px-4 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 border border-rose-500/30 text-rose-200 text-xs font-bold flex items-center justify-between transition">
+                <span>🔄 Reset Toàn Bộ</span><span class="font-mono-code text-rose-400">RESET</span>
+              </button>
+            </div>
+          </div>
+          <div class="glass-panel rounded-3xl p-6 flex-1">
+            <h3 class="text-sm font-black text-white uppercase tracking-wider mb-3">Danh Sách Pool</h3>
+            <div id="studio-roster-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: ACHIEVEMENTS -->
+    <section id="view-achievements" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+      <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-amber-400/25 mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-white">🏅 Thành Tựu & Nhiệm Vụ</h2>
+            <p class="text-xs text-slate-300 mt-1">Hoàn thành để nhận vé & bụi ánh sao. Tiến độ lưu vĩnh viễn.</p>
+          </div>
+          <div class="px-4 py-2 rounded-2xl bg-slate-950/80 border border-white/10 text-xs font-mono-code">
+            <span class="text-slate-400">Đã mở khóa:</span>
+            <span id="ach-unlocked-count" class="font-black text-amber-300 ml-1">0 / 12</span>
+          </div>
+        </div>
+      </div>
+      <div id="achievements-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </section>
+
+  </div>
+
+  <!-- CINEMATIC STAGE -->
+  <div id="cinematic-stage">
+    <div id="cinematic-rays" class="god-rays"></div>
+    <div id="cinematic-ring" class="magic-ring text-amber-300"></div>
+    <div class="relative z-10 flex flex-col items-center px-4 text-center">
+      <div id="cinematic-status-text" class="font-mono-code text-xs sm:text-sm font-black tracking-[0.2em] uppercase text-amber-300 mb-4 animate-pulse">
+        ĐANG PHÁ VỠ PHONG ẤN...
+      </div>
+      <div id="cinematic-card-slot" class="w-[265px] h-[385px] sm:w-[305px] sm:h-[440px]"></div>
+      <div id="cinematic-quote" class="hidden mt-4 max-w-md px-5 py-2.5 rounded-2xl bg-black/80 border border-white/20 text-xs sm:text-sm italic text-amber-100 shadow-2xl"></div>
+      <button id="cinematic-continue-btn" onclick="closeCinematicStage()" class="hidden mt-4 px-8 py-3 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 text-slate-950 font-black text-sm tracking-wider uppercase shadow-2xl hover:scale-105 transition">
+        ⚡ TIẾP TỤC
+      </button>
+    </div>
+  </div>
+
+  <!-- INSPECTOR -->
+  <div id="inspector-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex flex-col items-center justify-center p-4">
+    <button onclick="closeInspector()" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-lg flex items-center justify-center transition">✕</button>
+    <div class="text-center mb-2">
+      <span id="inspector-serial-badge" class="inline-block px-4 py-1 rounded-full font-mono-code text-xs font-extrabold mb-1">#001/010</span>
+    </div>
+    <div id="inspector-card-container" class="w-[275px] h-[400px] sm:w-[310px] sm:h-[450px]"></div>
+    <div id="inspector-meta" class="mt-3 text-center max-w-md"></div>
+    <div id="inspector-showcase-actions" class="mt-3 flex flex-wrap items-center justify-center gap-2"></div>
+  </div>
+
+  <!-- SHOWCASE PICKER -->
+  <div id="showcase-picker-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-4xl w-full p-6 border border-amber-400/30 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <h3 class="text-lg font-black text-white">🏆 Chọn Thẻ Bệ #<span id="picker-slot-num">1</span></h3>
+        <button onclick="closeShowcasePicker()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
+      </div>
+      <div id="showcase-picker-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 overflow-y-auto py-4 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- LEDGER -->
+  <div id="ledger-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-lg w-full p-6 border border-teal-400/30 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <div>
+          <h3 class="text-lg font-black text-white">📊 Sổ Phát Hành 1/1 & Limited</h3>
+          <p class="text-xs text-slate-400">Số bản còn lại trong máy của bạn</p>
+        </div>
+        <button onclick="closeLedgerModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
+      </div>
+      <div id="ledger-modal-content" class="flex-1 overflow-y-auto space-y-3 py-4 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div id="history-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-3xl w-full p-6 border border-white/15 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <h3 class="text-lg font-black text-white">📜 Lịch Sử Triệu Hồi</h3>
+        <button onclick="closeHistoryModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
+      </div>
+      <div class="overflow-x-auto flex-1 overflow-y-auto mt-3 rounded-2xl border border-white/10">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead class="bg-slate-950 text-slate-400 font-mono-code uppercase sticky top-0">
+            <tr>
+              <th class="py-2.5 px-3">#</th>
+              <th class="py-2.5 px-3">Thẻ / Seri</th>
+              <th class="py-2.5 px-3">Rarity</th>
+              <th class="py-2.5 px-3">Nguồn</th>
+              <th class="py-2.5 px-3 text-right">Thời Gian</th>
+            </tr>
+          </thead>
+          <tbody id="gacha-log-tbody" class="divide-y divide-white/5 bg-slate-900/40"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOP -->
+  <div id="shop-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-6 border border-amber-400/30">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
+        <h3 class="text-lg font-black text-white">🛒 Shop Bụi Ánh Sao</h3>
+        <button onclick="closeShopModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
+      </div>
+      <div class="space-y-3">
+        <button onclick="buyShopItem('NORMAL', 1, 35)" class="w-full p-4 rounded-2xl bg-slate-900/80 border border-sky-400/30 hover:border-sky-400/60 flex items-center justify-between transition">
+          <div class="text-left"><div class="font-bold text-sky-300">+1 Vé Thường 🎫</div><div class="text-[11px] text-slate-400">Dùng Banner Standard</div></div>
+          <span class="font-mono-code font-black text-amber-300">35✨</span>
+        </button>
+        <button onclick="buyShopItem('LIMITED', 1, 65)" class="w-full p-4 rounded-2xl bg-slate-900/80 border border-rose-400/30 hover:border-rose-400/60 flex items-center justify-between transition">
+          <div class="text-left"><div class="font-bold text-rose-300">+1 Vé Giới Hạn 🎟️</div><div class="text-[11px] text-slate-400">Banner Limited + Blindbox</div></div>
+          <span class="font-mono-code font-black text-amber-300">65✨</span>
+        </button>
+        <button onclick="buyShopItem('NORMAL', 5, 160)" class="w-full p-4 rounded-2xl bg-slate-900/80 border border-sky-400/30 hover:border-sky-400/60 flex items-center justify-between transition">
+          <div class="text-left"><div class="font-bold text-sky-300">+5 Vé Thường 🎫</div><div class="text-[11px] text-slate-400">Tiết kiệm ~10%</div></div>
+          <span class="font-mono-code font-black text-amber-300">160✨</span>
+        </button>
+        <button onclick="buyShopItem('LIMITED', 5, 300)" class="w-full p-4 rounded-2xl bg-slate-900/80 border border-rose-400/30 hover:border-rose-400/60 flex items-center justify-between transition">
+          <div class="text-left"><div class="font-bold text-rose-300">+5 Vé Giới Hạn 🎟️</div><div class="text-[11px] text-slate-400">Tiết kiệm ~8%</div></div>
+          <span class="font-mono-code font-black text-amber-300">300✨</span>
+        </button>
+        <button onclick="buyShopItem('GRADE', 1, 90)" class="w-full p-4 rounded-2xl bg-slate-900/80 border border-emerald-400/30 hover:border-emerald-400/60 flex items-center justify-between transition">
+          <div class="text-left"><div class="font-bold text-emerald-300">🎫 Voucher PSA x1</div><div class="text-[11px] text-slate-400">Giảm 10✨ khi ép vỉ</div></div>
+          <span class="font-mono-code font-black text-amber-300">90✨</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESET CONFIRM -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-6 border border-rose-500/30">
+      <h3 class="text-lg font-black text-white mb-2">⚠️ Xác Nhận Reset?</h3>
+      <p class="text-xs text-slate-300 leading-relaxed mb-5">
+        Xóa toàn bộ kho thẻ, vỉ PSA, lịch sử, thành tựu và khôi phục supply ban đầu.
+      </p>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeResetConfirmModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white">Hủy</button>
+        <button onclick="executeFullReset()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white shadow-lg">Đồng Ý Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ========================================================================
+       1. SOUND ENGINE
+       ======================================================================== */
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.compressor = null;
+        this.reverbNode = null;
+        this.bgmGain = null;
+        this.bgmPlaying = false;
+        this.bgmInterval = null;
+        this.bgmStep = 0;
+        this.muted = false;
+        this.volume = 0.8;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+          this.compressor = this.ctx.createDynamicsCompressor();
+          this.compressor.threshold.setValueAtTime(-15, this.ctx.currentTime);
+          this.compressor.knee.setValueAtTime(18, this.ctx.currentTime);
+          this.compressor.ratio.setValueAtTime(8, this.ctx.currentTime);
+          this.compressor.attack.setValueAtTime(0.003, this.ctx.currentTime);
+          this.compressor.release.setValueAtTime(0.22, this.ctx.currentTime);
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.setValueAtTime(this.muted ? 0 : this.volume, this.ctx.currentTime);
+          this.compressor.connect(this.masterGain);
+          this.masterGain.connect(this.ctx.destination);
+          this.reverbNode = this.ctx.createConvolver();
+          this.reverbNode.buffer = this.createImpulseResponse(2.2, 3.0);
+          const reverbGain = this.ctx.createGain();
+          reverbGain.gain.setValueAtTime(0.32, this.ctx.currentTime);
+          this.reverbNode.connect(reverbGain);
+          reverbGain.connect(this.compressor);
+          this.bgmGain = this.ctx.createGain();
+          this.bgmGain.gain.setValueAtTime(0.12, this.ctx.currentTime);
+          this.bgmGain.connect(this.compressor);
+        }
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+      }
+
+      setVolume(val) {
+        this.volume = val;
+        if (this.masterGain && !this.muted) this.masterGain.gain.setValueAtTime(val, this.ctx.currentTime);
+      }
+
+      duckBGM(durationSec = 1.8) {
+        if (!this.bgmGain || !this.bgmPlaying) return;
+        const now = this.ctx.currentTime;
+        this.bgmGain.gain.cancelScheduledValues(now);
+        this.bgmGain.gain.setValueAtTime(this.bgmGain.gain.value, now);
+        this.bgmGain.gain.linearRampToValueAtTime(0.012, now + 0.1);
+        this.bgmGain.gain.setValueAtTime(0.012, now + durationSec * 0.7);
+        this.bgmGain.gain.linearRampToValueAtTime(0.12, now + durationSec);
+      }
+
+      toggleBGM() {
+        this.init();
+        this.bgmPlaying = !this.bgmPlaying;
+        if (this.bgmPlaying) {
+          const arpNotes = [220, 261.63, 329.63, 392.0, 493.88, 392.0, 329.63, 261.63, 196.0, 246.94, 293.66, 392.0, 440.0, 392.0, 293.66, 246.94];
+          this.bgmStep = 0;
+          this.bgmInterval = setInterval(() => {
+            if (!this.bgmPlaying || this.muted) return;
+            const now = this.ctx.currentTime;
+            const freq = arpNotes[this.bgmStep % arpNotes.length];
+            const osc = this.ctx.createOscillator();
+            const filter = this.ctx.createBiquadFilter();
+            const g = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(900, now);
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.linearRampToValueAtTime(0.18, now + 0.035);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+            osc.connect(filter);
+            filter.connect(g);
+            g.connect(this.bgmGain);
+            g.connect(this.reverbNode);
+            osc.start(now);
+            osc.stop(now + 0.36);
+            this.bgmStep++;
+          }, 310);
+        } else {
+          clearInterval(this.bgmInterval);
+        }
+        return this.bgmPlaying;
+      }
+
+      createImpulseResponse(duration, decay) {
+        const rate = this.ctx.sampleRate;
+        const length = rate * duration;
+        const impulse = this.ctx.createBuffer(2, length, rate);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = impulse.getChannelData(ch);
+          for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, decay);
+        }
+        return impulse;
+      }
+
+      createDistortionCurve(amount = 36) {
+        const n = 44100;
+        const curve = new Float32Array(n);
+        for (let i = 0; i < n; i++) {
+          const x = (i * 2) / n - 1;
+          curve[i] = ((3 + amount) * x * 20 * (Math.PI / 180)) / (Math.PI + amount * Math.abs(x));
+        }
+        return curve;
+      }
+
+      playSubDrop(startFreq = 140, endFreq = 30, duration = 0.9, gainAmt = 0.9) {
+        if (this.muted) return;
+        this.init();
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const shaper = this.ctx.createWaveShaper();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(startFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration * 0.65);
+        shaper.curve = this.createDistortionCurve(26);
+        gain.gain.setValueAtTime(0.01, now);
+        gain.gain.linearRampToValueAtTime(gainAmt, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(shaper);
+        shaper.connect(gain);
+        gain.connect(this.compressor);
+        osc.start(now);
+        osc.stop(now + duration);
+      }
+
+      playPackTear(highestRarity = 'NORMAL') {
+        if (this.muted) return;
+        this.init();
+        this.duckBGM(2.0);
+        const now = this.ctx.currentTime;
+        const slashOsc = this.ctx.createOscillator();
+        const slashGain = this.ctx.createGain();
+        slashOsc.type = 'sawtooth';
+        slashOsc.frequency.setValueAtTime(3400, now);
+        slashOsc.frequency.exponentialRampToValueAtTime(170, now + 0.28);
+        slashGain.gain.setValueAtTime(0.34, now);
+        slashGain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        slashOsc.connect(slashGain);
+        slashGain.connect(this.compressor);
+        slashGain.connect(this.reverbNode);
+        slashOsc.start(now);
+        slashOsc.stop(now + 0.3);
+        if (highestRarity === 'UNIQUE') {
+          this.playSubDrop(165, 27, 1.4, 1.05);
+          this.playSparkleShimmer(1.5);
+        } else if (highestRarity === 'LIMITED') {
+          this.playSubDrop(145, 31, 1.1, 0.92);
+          this.playSparkleShimmer(1.0);
+        } else {
+          this.playSubDrop(115, 42, 0.55, 0.65);
+        }
+      }
+
+      playBoxShake(isHeavy = false) {
+        if (this.muted) return;
+        this.init();
+        const taps = isHeavy ? [0, 110, 220, 330] : [0, 90, 180, 270];
+        taps.forEach((delay, i) => {
+          setTimeout(() => {
+            if (this.muted) return;
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = isHeavy ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(isHeavy ? 1450 + i * 120 : 320 + i * 35, now);
+            osc.frequency.exponentialRampToValueAtTime(isHeavy ? 720 : 140, now + 0.08);
+            g.gain.setValueAtTime(isHeavy ? 0.26 : 0.18, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+            osc.connect(g);
+            g.connect(this.compressor);
+            if (isHeavy) g.connect(this.reverbNode);
+            osc.start(now);
+            osc.stop(now + 0.09);
+          }, delay);
+        });
+      }
+
+      playLaserScan() {
+        if (this.muted) return;
+        this.init();
+        this.duckBGM(2.5);
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(420, now);
+        osc.frequency.linearRampToValueAtTime(1680, now + 1.1);
+        osc.frequency.linearRampToValueAtTime(520, now + 2.2);
+        g.gain.setValueAtTime(0.13, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 2.3);
+        osc.connect(g);
+        g.connect(this.compressor);
+        g.connect(this.reverbNode);
+        osc.start(now);
+        osc.stop(now + 2.35);
+      }
+
+      playAuctionPing(isSniper = false) {
+        if (this.muted) return;
+        this.init();
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = isSniper ? 'sawtooth' : 'sine';
+        osc.frequency.setValueAtTime(isSniper ? 880 : 1174.66, now);
+        osc.frequency.exponentialRampToValueAtTime(isSniper ? 1760 : 1567.98, now + 0.14);
+        g.gain.setValueAtTime(0.2, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.connect(g);
+        g.connect(this.compressor);
+        osc.start(now);
+        osc.stop(now + 0.19);
+      }
+
+      playGavelSlam() {
+        if (this.muted) return;
+        this.init();
+        this.playSubDrop(150, 32, 0.75, 0.95);
+        this.playSparkleShimmer(1.0);
+      }
+
+      playFakeoutLightning() {
+        if (this.muted) return;
+        this.init();
+        this.duckBGM(2.2);
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(160, now);
+        osc.frequency.exponentialRampToValueAtTime(1850, now + 0.32);
+        g.gain.setValueAtTime(0.26, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+        osc.connect(g);
+        g.connect(this.compressor);
+        g.connect(this.reverbNode);
+        osc.start(now);
+        osc.stop(now + 0.35);
+        this.playSubDrop(155, 29, 0.9, 0.95);
+      }
+
+      playGlassShatter() {
+        if (this.muted) return;
+        this.init();
+        this.duckBGM(2.4);
+        [2800, 3650, 4400, 5200, 6100].forEach((f, idx) => {
+          setTimeout(() => {
+            if (this.muted) return;
+            const t = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(f, t);
+            osc.frequency.exponentialRampToValueAtTime(f * 0.45, t + 0.14);
+            g.gain.setValueAtTime(0.23, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+            osc.connect(g);
+            g.connect(this.compressor);
+            g.connect(this.reverbNode);
+            osc.start(t);
+            osc.stop(t + 0.15);
+          }, idx * 26);
+        });
+        this.playSubDrop(150, 30, 0.85, 0.9);
+      }
+
+      playTensionRiser(duration = 0.85, isUnique = false) {
+        if (this.muted) return;
+        this.init();
+        this.duckBGM(2.8);
+        const now = this.ctx.currentTime;
+        const riser = this.ctx.createOscillator();
+        const rGain = this.ctx.createGain();
+        riser.type = 'sawtooth';
+        riser.frequency.setValueAtTime(110, now);
+        riser.frequency.exponentialRampToValueAtTime(isUnique ? 1350 : 880, now + duration);
+        rGain.gain.setValueAtTime(0.02, now);
+        rGain.gain.linearRampToValueAtTime(0.3, now + duration * 0.9);
+        rGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        riser.connect(rGain);
+        rGain.connect(this.compressor);
+        rGain.connect(this.reverbNode);
+        riser.start(now);
+        riser.stop(now + duration);
+        [0, 0.28, 0.54].forEach((offset, i) => {
+          setTimeout(() => this.playSubDrop(95 + i * 16, 33, 0.24, 0.75), offset * 1000);
+        });
+      }
+
+      playSparkleShimmer(duration = 1.2) {
+        if (this.muted) return;
+        this.init();
+        [1567.98, 2093.0, 2349.32, 2637.02, 3135.96, 3520.0, 4186.01].forEach((f, idx) => {
+          setTimeout(() => {
+            if (this.muted) return;
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + duration * 0.7);
+            osc.connect(gain);
+            gain.connect(this.reverbNode);
+            gain.connect(this.compressor);
+            osc.start(now);
+            osc.stop(now + duration * 0.7);
+          }, idx * 50);
+        });
+      }
+
+      playFlip(rarity) {
+        if (this.muted) return;
+        this.init();
+        const now = this.ctx.currentTime;
+        const snapOsc = this.ctx.createOscillator();
+        const snapGain = this.ctx.createGain();
+        snapOsc.type = 'triangle';
+        snapOsc.frequency.setValueAtTime(420, now);
+        snapOsc.frequency.exponentialRampToValueAtTime(980, now + 0.09);
+        snapGain.gain.setValueAtTime(0.3, now);
+        snapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        snapOsc.connect(snapGain);
+        snapGain.connect(this.compressor);
+        snapOsc.start(now);
+        snapOsc.stop(now + 0.11);
+
+        if (rarity === 'SR' || rarity === 'RARE') {
+          this.playSubDrop(110, 44, 0.45, 0.48);
+          this.playEpicChord([523.25, 659.25, 783.99, 1046.5], 0.7, 'triangle', 0.16);
+        } else if (rarity === 'LIMITED') {
+          this.duckBGM(2.5);
+          this.playSubDrop(165, 28, 1.35, 1.0);
+          this.playEpicChord([293.66, 440, 587.33, 739.99, 880, 1174.66], 1.5, 'sawtooth', 0.15);
+          this.playSparkleShimmer(1.4);
+        } else if (rarity === 'UNIQUE') {
+          this.duckBGM(3.2);
+          this.playSubDrop(185, 24, 1.85, 1.15);
+          this.playEpicChord([130.81, 261.63, 392.00, 523.25, 659.25, 783.99, 1046.5], 2.2, 'sawtooth', 0.19);
+          setTimeout(() => {
+            this.playEpicChord([146.83, 293.66, 440.00, 587.33, 739.99, 880.00, 1174.66], 2.4, 'triangle', 0.21);
+            this.playSparkleShimmer(2.0);
+          }, 250);
+        }
+      }
+
+      playEpicChord(freqs, duration, type = 'sawtooth', volume = 0.16) {
+        if (this.muted) return;
+        this.init();
+        const now = this.ctx.currentTime;
+        freqs.forEach(f => {
+          const osc = this.ctx.createOscillator();
+          const filter = this.ctx.createBiquadFilter();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(f, now);
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(3400, now);
+          filter.frequency.exponentialRampToValueAtTime(750, now + duration);
+          gain.gain.setValueAtTime(0.005, now);
+          gain.gain.linearRampToValueAtTime(volume, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.compressor);
+          gain.connect(this.reverbNode);
+          osc.start(now);
+          osc.stop(now + duration);
+        });
+      }
+
+      playVoiceLine(base64Audio) {
+        if (!base64Audio || this.muted) return;
+        try {
+          this.duckBGM(3.5);
+          const audio = new Audio(base64Audio);
+          audio.volume = Math.min(1, this.volume * 1.15);
+          audio.play().catch(() => {});
+        } catch (e) {}
+      }
+
+      playAchievement() {
+        if (this.muted) return;
+        this.init();
+        this.playSparkleShimmer(1.4);
+        this.playEpicChord([523.25, 659.25, 783.99, 1046.5, 1318.5], 1.2, 'triangle', 0.14);
+      }
+    }
+
+    const sfx = new SoundEngine();
+
+    /* ========================================================================
+       2. SVG PORTRAIT GENERATOR
+       ======================================================================== */
+    function generateAnimeLayers(cfg) {
+      const { bg1, bg2, hairColor, eyeColor, accent, symbol, archetype } = cfg;
+      const bgSvg = `
+        <svg viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg" class="w-full h-full object-cover">
+          <defs>
+            <linearGradient id="bg-${archetype}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${bg1}" />
+              <stop offset="100%" stop-color="${bg2}" />
+            </linearGradient>
+            <radialGradient id="halo-${archetype}" cx="50%" cy="38%" r="48%">
+              <stop offset="0%" stop-color="${accent}" stop-opacity="0.72" />
+              <stop offset="100%" stop-color="${accent}" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="300" height="360" fill="url(#bg-${archetype})" />
+          <circle cx="150" cy="145" r="135" fill="url(#halo-${archetype})" />
+          <circle cx="150" cy="145" r="98" fill="none" stroke="${accent}" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.75" />
+          <polygon points="150,38 242,198 58,198" fill="none" stroke="${accent}" stroke-width="1.2" opacity="0.45" />
+          <text x="150" y="54" text-anchor="middle" font-size="26" fill="${accent}" filter="drop-shadow(0 0 8px ${accent})">${symbol}</text>
+        </svg>`;
+      const fgSvg = `
+        <svg viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg" class="w-full h-full object-cover">
+          <defs>
+            <linearGradient id="hair-${archetype}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="${hairColor}" />
+              <stop offset="100%" stop-color="#090a10" />
+            </linearGradient>
+          </defs>
+          <path d="M75,140 C65,220 75,300 95,355 L205,355 C225,300 235,220 225,140 C220,75 80,75 75,140 Z" fill="url(#hair-${archetype})" />
+          <path d="M58,360 L82,265 C105,250 195,250 218,265 L242,360 Z" fill="#101423" stroke="${accent}" stroke-width="2.2" />
+          <path d="M115,256 L150,312 L185,256" fill="none" stroke="${accent}" stroke-width="2.5" />
+          <rect x="137" y="215" width="26" height="45" rx="8" fill="#fbd5c0" />
+          <path d="M104,148 C104,195 124,226 150,228 C176,226 196,195 196,148 C196,105 104,105 104,148 Z" fill="#ffe4d6" />
+          <ellipse cx="122" cy="184" rx="9" ry="4" fill="#fb7185" opacity="0.45" />
+          <ellipse cx="178" cy="184" rx="9" ry="4" fill="#fb7185" opacity="0.45" />
+          <g>
+            <ellipse cx="127" cy="166" rx="12" ry="14" fill="#1e1b4b" />
+            <ellipse cx="127" cy="168" rx="10" ry="11" fill="${eyeColor}" />
+            <circle cx="123" cy="162" r="4" fill="#ffffff" />
+            <circle cx="131" cy="173" r="2" fill="#ffffff" opacity="0.85" />
+            <path d="M112,156 Q127,147 141,158" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" />
+            <ellipse cx="173" cy="166" rx="12" ry="14" fill="#1e1b4b" />
+            <ellipse cx="173" cy="168" rx="10" ry="11" fill="${eyeColor}" />
+            <circle cx="169" cy="162" r="4" fill="#ffffff" />
+            <circle cx="177" cy="173" r="2" fill="#ffffff" opacity="0.85" />
+            <path d="M159,158 Q173,147 188,156" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" />
+          </g>
+          <path d="M144,203 Q150,208 156,203" fill="none" stroke="#be123c" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M96,155 C94,95 125,74 150,74 C175,74 206,95 204,155 C195,125 182,112 174,148 C166,115 156,112 150,152 C144,112 134,115 126,148 C118,112 105,125 96,155 Z" fill="${hairColor}" />
+        </svg>`;
+      return { bgSvg, fgSvg };
+    }
+
+    const DEFAULT_CARDS = [
+      { id: 'card_unique_01', name: 'AMATERASU // NỮ THẦN THÁI DƯƠNG', title: 'Độc Bản Sáng Thế • Quang', quote: '"Ánh sáng ban sơ sẽ thiêu rụi mọi bóng tối trên thế gian này!"', rarity: 'UNIQUE', isRateUp: true, maxSupply: 1, atk: 9999, def: 9999, ...generateAnimeLayers({ bg1: '#451a03', bg2: '#7c2d12', hairColor: '#fef08a', eyeColor: '#f59e0b', accent: '#fde047', symbol: '☀', archetype: 'u1' }) },
+      { id: 'card_lim_01', name: 'KAGURA // KIẾM CƠ BĂNG GIÁ', title: 'Bản Giới Hạn Mùa 1 • Băng', quote: '"Đóng băng thời gian... Băng Hoa Trảm!"', rarity: 'LIMITED', isRateUp: true, maxSupply: 10, atk: 8800, def: 8300, ...generateAnimeLayers({ bg1: '#083344', bg2: '#1e3a8a', hairColor: '#bae6fd', eyeColor: '#06b6d4', accent: '#22d3ee', symbol: '❄', archetype: 'l1' }) },
+      { id: 'card_lim_02', name: 'AKANE // HỒ LY CỬU VĨ', title: 'Bản Giới Hạn Tiêu Chuẩn • Hỏa', quote: '"Ngọn lửa hồ ly của ta sẽ không bao giờ tắt đâu~"', rarity: 'LIMITED', isRateUp: false, maxSupply: 10, atk: 8500, def: 8000, ...generateAnimeLayers({ bg1: '#4c0519', bg2: '#7f1d1d', hairColor: '#fda4af', eyeColor: '#fbbf24', accent: '#ff2a85', symbol: '🔥', archetype: 'l2' }) },
+      { id: 'card_lim_03', name: 'CELESTIA // NỮ HOÀNG TINH KHÔNG', title: 'Bản Giới Hạn Đặc Biệt • Hư Không', quote: '"Các vì tinh tú đều cúi đầu trước vương miện của ta."', rarity: 'LIMITED', isRateUp: true, maxSupply: 5, atk: 9100, def: 8600, ...generateAnimeLayers({ bg1: '#1e1b4b', bg2: '#4c1d95', hairColor: '#e9d5ff', eyeColor: '#a855f7', accent: '#f472b6', symbol: '👑', archetype: 'l3' }) },
+      { id: 'card_sr_01', name: 'SHIORI // PHÁP SƯ TINH VÂN', title: 'Học Viện Ma Thuật • Tinh Tú', quote: '"Các vì sao đang dẫn lối cho chiến thắng của chúng ta."', rarity: 'SR', maxSupply: null, atk: 6500, def: 6800, ...generateAnimeLayers({ bg1: '#2e1065', bg2: '#1e1b4b', hairColor: '#d8b4fe', eyeColor: '#c084fc', accent: '#e879f9', symbol: '✦', archetype: 'sr1' }) },
+      { id: 'card_sr_02', name: 'RENJI // SÁT THỦ BÓNG ĐÊM', title: 'Hội Ám Sát • Phong', quote: '"Ngươi không thể chém trúng một cơn gió đâu."', rarity: 'SR', maxSupply: null, atk: 6900, def: 5900, ...generateAnimeLayers({ bg1: '#064e3b', bg2: '#0f172a', hairColor: '#6ee7b7', eyeColor: '#10b981', accent: '#34d399', symbol: '❖', archetype: 'sr2' }) },
+      { id: 'card_sr_03', name: 'ZERO-TWO // VALKYRIE KHÔNG GIAN', title: 'Biệt Đội Tinh Không • Lôi', quote: '"Tốc độ ánh sáng đã kích hoạt!"', rarity: 'SR', maxSupply: null, atk: 6700, def: 6400, ...generateAnimeLayers({ bg1: '#134e4a', bg2: '#1e1b4b', hairColor: '#5eead4', eyeColor: '#a855f7', accent: '#00f5d4', symbol: '⚡', archetype: 'sr3' }) },
+      { id: 'card_rare_01', name: 'REI // KỸ SƯ CYBERPUNK', title: 'Thành Phố Ngầm • Điện', rarity: 'RARE', maxSupply: null, atk: 5400, def: 5100, ...generateAnimeLayers({ bg1: '#0c4a6e', bg2: '#0f172a', hairColor: '#7dd3fc', eyeColor: '#38bdf8', accent: '#0ea5e9', symbol: '◈', archetype: 'r1' }) },
+      { id: 'card_rare_02', name: 'LUNA // THỦY THỦ ÁNH TRĂNG', title: 'Hạm Đội Bạc • Thủy', rarity: 'RARE', maxSupply: null, atk: 5200, def: 5600, ...generateAnimeLayers({ bg1: '#1e3a8a', bg2: '#090d16', hairColor: '#c7d2fe', eyeColor: '#818cf8', accent: '#6366f1', symbol: '☾', archetype: 'r2' }) },
+      { id: 'card_rare_03', name: 'KAITO // KIẾM SĨ LÃNG DU', title: 'Phong Vân Lục • Phong', rarity: 'RARE', maxSupply: null, atk: 5600, def: 4900, ...generateAnimeLayers({ bg1: '#14532d', bg2: '#0f172a', hairColor: '#86efac', eyeColor: '#22c55e', accent: '#4ade80', symbol: '🍃', archetype: 'r3' }) },
+      { id: 'card_norm_01', name: 'HINA // NỮ SINH KIẾM ĐẠO', title: 'Tân Binh Học Viện • Mộc', rarity: 'NORMAL', maxSupply: null, atk: 4200, def: 4100, ...generateAnimeLayers({ bg1: '#1e293b', bg2: '#0f172a', hairColor: '#93c5fd', eyeColor: '#3b82f6', accent: '#60a5fa', symbol: '✧', archetype: 'n1' }) },
+      { id: 'card_norm_02', name: 'MIKA // XẠ THỦ CƠ KHÍ', title: 'Đội Tuần Tra • Kim', rarity: 'NORMAL', maxSupply: null, atk: 4500, def: 3900, ...generateAnimeLayers({ bg1: '#27272a', bg2: '#18181b', hairColor: '#fcd34d', eyeColor: '#f97316', accent: '#fb923c', symbol: '⚙', archetype: 'n2' }) },
+      { id: 'card_norm_03', name: 'SORA // TRIỆU HỒI SƯ TẬP SỰ', title: 'Thư Viện Cổ • Thủy', rarity: 'NORMAL', maxSupply: null, atk: 3800, def: 4600, ...generateAnimeLayers({ bg1: '#172554', bg2: '#0f172a', hairColor: '#a5b4fc', eyeColor: '#6366f1', accent: '#818cf8', symbol: '💧', archetype: 'n3' }) },
+      { id: 'card_norm_04', name: 'YUI // KỴ SĨ BÌNH MINH', title: 'Vệ Binh Thành Cổ • Quang', rarity: 'NORMAL', maxSupply: null, atk: 4100, def: 4400, ...generateAnimeLayers({ bg1: '#312e81', bg2: '#0f172a', hairColor: '#fbcfe8', eyeColor: '#ec4899', accent: '#f472b6', symbol: '⚜', archetype: 'n4' }) }
+    ];
+
+    /* ========================================================================
+       3. PERSISTENCE
+       ======================================================================== */
+    const DB_NAME = 'AnimeGachaCollectorProDB';
+    const DB_VERSION = 2;
+    let dbInstance = null;
+
+    function openDatabase() {
+      return new Promise((resolve) => {
+        try {
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains('state')) db.createObjectStore('state');
+          };
+          req.onsuccess = (e) => { dbInstance = e.target.result; resolve(dbInstance); };
+          req.onerror = () => resolve(null);
+        } catch (err) { resolve(null); }
+      });
+    }
+
+    async function saveGameState() {
+      try {
+        if (!dbInstance) await openDatabase();
+        if (dbInstance) {
+          await new Promise((resolve) => {
+            const tx = dbInstance.transaction('state', 'readwrite');
+            tx.objectStore('state').put(gameState, 'collectorSave');
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          });
+        } else {
+          localStorage.setItem('AnimeGachaCollectorProSave', JSON.stringify(gameState));
+        }
+      } catch (e) {}
+    }
+
+    async function loadGameState() {
+      try {
+        if (!dbInstance) await openDatabase();
+        if (dbInstance) {
+          return await new Promise((resolve) => {
+            const tx = dbInstance.transaction('state', 'readonly');
+            const req = tx.objectStore('state').get('collectorSave');
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          });
+        }
+        const raw = localStorage.getItem('AnimeGachaCollectorProSave');
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    /* ========================================================================
+       4. CORE STATE + ACHIEVEMENTS
+       ======================================================================== */
+    const ACHIEVEMENTS = [
+      { id: 'first_pull', name: 'Lần Đầu Triệu Hồi', desc: 'Quay gacha lần đầu tiên', icon: '✨', reward: { stardust: 50 }, check: (s) => s.stats.totalPulls >= 1 },
+      { id: 'pull_50', name: 'Thợ Săn 50 Lượt', desc: 'Tổng 50 lượt quay', icon: '🎯', reward: { normalTickets: 5 }, check: (s) => s.stats.totalPulls >= 50 },
+      { id: 'pull_200', name: 'Nghiện Gacha', desc: 'Tổng 200 lượt quay', icon: '🔥', reward: { limitedTickets: 5, stardust: 200 }, check: (s) => s.stats.totalPulls >= 200 },
+      { id: 'first_limited', name: 'Limited Đầu Tiên', desc: 'Nhận thẻ Limited đầu tiên', icon: '◆', reward: { stardust: 100 }, check: (s) => s.stats.limitedPulled >= 1 },
+      { id: 'first_unique', name: '1/1 Masterpiece', desc: 'Nhận thẻ Độc Nhất 1/1', icon: '★', reward: { limitedTickets: 10, stardust: 500 }, check: (s) => s.stats.uniquePulled >= 1 },
+      { id: 'grade_first', name: 'Thẩm Định Viên', desc: 'Ép vỉ PSA/BGS lần đầu', icon: '🔬', reward: { stardust: 80 }, check: (s) => s.stats.gradedCount >= 1 },
+      { id: 'black_label', name: 'Black Label Hunter', desc: 'Sở hữu BGS 10 Black Label', icon: '🏆', reward: { limitedTickets: 8, stardust: 300 }, check: (s) => s.inventory.some(i => i.grade === 'BGS 10 BLACK LABEL') },
+      { id: 'auction_win', name: 'Săn Đấu Giá', desc: 'Thắng 1 phiên đấu giá AI', icon: '🔨', reward: { stardust: 120 }, check: (s) => s.stats.auctionWins >= 1 },
+      { id: 'blindbox_last', name: 'Last One Prize', desc: 'Nhận giải chót Blindbox', icon: '🎁', reward: { limitedTickets: 3 }, check: (s) => s.stats.lastOneCount >= 1 },
+      { id: 'collection_20', name: 'Bộ Sưu Tập 20', desc: 'Sở hữu 20 thẻ khác nhau', icon: '📚', reward: { normalTickets: 10 }, check: (s) => new Set(s.inventory.map(i => i.cardId)).size >= 20 },
+      { id: 'daily_3', name: 'Chăm Chỉ 3 Ngày', desc: 'Điểm danh 3 ngày liên tiếp', icon: '📅', reward: { limitedTickets: 5, stardust: 150 }, check: (s) => s.stats.dailyStreak >= 3 },
+      { id: 'sandbox_try', name: 'Sandbox Explorer', desc: 'Bật Sandbox Mode lần đầu', icon: '⚡', reward: { stardust: 30 }, check: (s) => s.stats.sandboxUsed }
+    ];
+
+    let gameState = {
+      version: 2,
+      cards: JSON.parse(JSON.stringify(DEFAULT_CARDS)),
+      mintedCounts: {},
+      inventory: [],
+      showcase: [null, null, null],
+      history: [],
+      currencies: { normalTickets: 25, limitedTickets: 18, stardust: 600, gradeVouchers: 0 },
+      pity: {
+        LIMITED_BANNER: { count: 0, guaranteedRateUp: false },
+        STANDARD_BANNER: { count: 0, guaranteedRateUp: false }
+      },
+      blindboxTray: null,
+      lastDailyDate: null,
+      dailyStreak: 0,
+      sandboxMode: false,
+      skipAnim: false,
+      achievements: {},
+      stats: {
+        totalPulls: 0,
+        limitedPulled: 0,
+        uniquePulled: 0,
+        gradedCount: 0,
+        auctionWins: 0,
+        lastOneCount: 0,
+        dailyStreak: 0,
+        sandboxUsed: false
+      }
+    };
+
+    let activeBanner = 'LIMITED_BANNER';
+    let currentPullBatch = [];
+    let flippedCount = 0;
+    let currentFilter = 'ALL';
+    let selectedGradingInstanceId = null;
+    let uploadMainImg = null;
+    let uploadVoiceAudio = null;
+
+    async function initApp() {
+      const saved = await loadGameState();
+      if (saved && saved.cards && saved.cards.length > 0) {
+        gameState = { ...gameState, ...saved };
+        if (!gameState.stats) gameState.stats = { totalPulls: 0, limitedPulled: 0, uniquePulled: 0, gradedCount: 0, auctionWins: 0, lastOneCount: 0, dailyStreak: 0, sandboxUsed: false };
+        if (!gameState.achievements) gameState.achievements = {};
+        if (gameState.currencies.gradeVouchers === undefined) gameState.currencies.gradeVouchers = 0;
+      }
+      if (!gameState.blindboxTray) generateFreshBlindboxTray();
+      await saveGameState();
+      updateAllUI();
+      setupPackDragTear();
+      spawnNewBotAuctionLot();
+      checkAchievements(true);
+    }
+
+    function getMintedCount(cardId) { return gameState.mintedCounts[cardId] || 0; }
+    function isCardAvailable(card) {
+      if (card.maxSupply === null || card.maxSupply === undefined) return true;
+      return getMintedCount(card.id) < card.maxSupply;
+    }
+
+    function mintCardInstance(card, sourceLabel = 'Triệu Hồi') {
+      let serialNumber = null;
+      if (card.maxSupply !== null && card.maxSupply !== undefined) {
+        const nextSerial = getMintedCount(card.id) + 1;
+        gameState.mintedCounts[card.id] = nextSerial;
+        serialNumber = nextSerial;
+      }
+      const instance = {
+        instanceId: 'inst_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        cardId: card.id,
+        serialNumber,
+        maxSupply: card.maxSupply,
+        mintDate: new Date().toLocaleString('vi-VN'),
+        grade: null,
+        certId: null,
+        subgrades: null
+      };
+      gameState.inventory.unshift(instance);
+      gameState.history.unshift({
+        pullNumber: gameState.history.length + 1,
+        cardName: card.name,
+        rarity: card.rarity,
+        serialNumber,
+        maxSupply: card.maxSupply,
+        source: sourceLabel,
+        time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+      });
+      if (card.rarity === 'LIMITED') gameState.stats.limitedPulled = (gameState.stats.limitedPulled || 0) + 1;
+      if (card.rarity === 'UNIQUE') gameState.stats.uniquePulled = (gameState.stats.uniquePulled || 0) + 1;
+      return instance;
+    }
+
+    /* ========================================================================
+       5. GACHA + PITY
+       ======================================================================== */
+    function selectBanner(bannerKey) {
+      activeBanner = bannerKey;
+      ['LIMITED_BANNER', 'STANDARD_BANNER'].forEach(key => {
+        const btn = document.getElementById(`banner-tab-${key}`);
+        if (key === bannerKey) {
+          btn.className = key === 'LIMITED_BANNER'
+            ? 'px-3.5 py-2 rounded-xl text-xs font-black transition bg-gradient-to-r from-amber-500 to-rose-500 text-slate-950 shadow-lg'
+            : 'px-3.5 py-2 rounded-xl text-xs font-black transition bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 shadow-lg';
+        } else {
+          btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold transition text-slate-400 hover:text-white';
+        }
+      });
+      document.querySelectorAll('.banner-ticket-icon').forEach(el => {
+        el.textContent = bannerKey === 'LIMITED_BANNER' ? '🎟️' : '🎫';
+      });
+      const titleEl = document.getElementById('banner-title');
+      const descEl = document.getElementById('banner-desc');
+      const badgeEl = document.getElementById('banner-badge');
+      const seriesTag = document.getElementById('pack-series-tag');
+      if (bannerKey === 'LIMITED_BANNER') {
+        badgeEl.textContent = 'RATE-UP • 50/50';
+        titleEl.textContent = 'Nhật Thực Vĩnh Hằng // AMATERASU (1/1) & KAGURA';
+        descEl.innerHTML = 'Tăng tỷ lệ <span class="text-amber-300 font-bold">AMATERASU (1/1)</span> & <span class="text-teal-300 font-bold">KAGURA</span>. Soft Pity từ <b class="text-white">65</b>, Hard Pity <b class="text-white">80</b>.';
+        seriesTag.textContent = 'LIMITED RATE-UP';
+      } else {
+        badgeEl.textContent = 'STANDARD ARCHIVE';
+        titleEl.textContent = 'Kho Lưu Trữ Vĩnh Cửu // STANDARD';
+        descEl.innerHTML = 'Bể tiêu chuẩn dùng Vé Thường <b class="text-sky-300">🎫</b>. Hard Pity Limited ở lượt <b class="text-white">80</b>.';
+        seriesTag.textContent = 'STANDARD EDITION';
+      }
+      updatePityUI();
+    }
+
+    function rollSingleCardWithPity() {
+      const pityState = gameState.pity[activeBanner];
+      pityState.count += 1;
+      gameState.stats.totalPulls = (gameState.stats.totalPulls || 0) + 1;
+      const currentPity = pityState.count;
+
+      const availableUnique = gameState.cards.filter(c => c.rarity === 'UNIQUE' && isCardAvailable(c));
+      const availableLimited = gameState.cards.filter(c => c.rarity === 'LIMITED' && isCardAvailable(c));
+      const availableSR = gameState.cards.filter(c => c.rarity === 'SR');
+      const availableRare = gameState.cards.filter(c => c.rarity === 'RARE');
+      const availableNormal = gameState.cards.filter(c => c.rarity === 'NORMAL');
+
+      let highChance = 12.5;
+      if (currentPity >= 80) highChance = 100.0;
+      else if (currentPity >= 65) highChance += (currentPity - 64) * 5.5;
+
+      const roll = Math.random() * 100;
+      let chosenRarity = 'NORMAL';
+
+      if (roll < highChance && (availableUnique.length > 0 || availableLimited.length > 0)) {
+        pityState.count = 0;
+        const uniqueRatio = activeBanner === 'LIMITED_BANNER' ? 0.17 : 0.09;
+        if (availableUnique.length > 0 && (availableLimited.length === 0 || Math.random() < uniqueRatio)) {
+          chosenRarity = 'UNIQUE';
+        } else {
+          chosenRarity = 'LIMITED';
+        }
+      } else if (roll < highChance + 23.0 && availableSR.length > 0) {
+        chosenRarity = 'SR';
+      } else if (roll < highChance + 52.0 && availableRare.length > 0) {
+        chosenRarity = 'RARE';
+      } else {
+        chosenRarity = availableNormal.length > 0 ? 'NORMAL' : 'RARE';
+      }
+
+      let pool = chosenRarity === 'UNIQUE' ? availableUnique :
+                chosenRarity === 'LIMITED' ? availableLimited :
+                chosenRarity === 'SR' ? availableSR :
+                chosenRarity === 'RARE' ? availableRare : availableNormal;
+
+      let selectedCard = pool[Math.floor(Math.random() * pool.length)];
+
+      if ((chosenRarity === 'UNIQUE' || chosenRarity === 'LIMITED') && activeBanner === 'LIMITED_BANNER') {
+        const rateUpPool = pool.filter(c => c.isRateUp);
+        const offBannerPool = pool.filter(c => !c.isRateUp);
+        if (rateUpPool.length > 0) {
+          if (pityState.guaranteedRateUp || Math.random() < 0.5 || offBannerPool.length === 0) {
+            selectedCard = rateUpPool[Math.floor(Math.random() * rateUpPool.length)];
+            pityState.guaranteedRateUp = false;
+          } else {
+            selectedCard = offBannerPool[Math.floor(Math.random() * offBannerPool.length)];
+            pityState.guaranteedRateUp = true;
+          }
+        }
+      }
+
+      const alreadyOwned = gameState.inventory.some(item => item.cardId === selectedCard.id);
+      let dissolvedStardust = 0;
+      let instance = null;
+
+      if (alreadyOwned && ['NORMAL', 'RARE', 'SR'].includes(selectedCard.rarity)) {
+        dissolvedStardust = selectedCard.rarity === 'SR' ? 48 : selectedCard.rarity === 'RARE' ? 28 : 14;
+        gameState.currencies.stardust += dissolvedStardust;
+        gameState.history.unshift({
+          pullNumber: gameState.history.length + 1,
+          cardName: `${selectedCard.name} (Phân giải +${dissolvedStardust}✨)`,
+          rarity: selectedCard.rarity,
+          serialNumber: null,
+          maxSupply: null,
+          source: activeBanner === 'LIMITED_BANNER' ? 'Banner Giới Hạn' : 'Banner Thường',
+          time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+        });
+      } else {
+        instance = mintCardInstance(selectedCard, activeBanner === 'LIMITED_BANNER' ? 'Banner Giới Hạn' : 'Banner Thường');
+      }
+
+      const isFakeoutCard = (selectedCard.rarity === 'UNIQUE' || selectedCard.rarity === 'LIMITED') && Math.random() < 0.34;
+      return { card: selectedCard, instance, dissolvedStardust, isFakeoutCard };
+    }
+
+    function setupPackDragTear() {
+      const tearZone = document.getElementById('tear-zone');
+      const progress = document.getElementById('tear-progress');
+      const handle = document.getElementById('tear-handle');
+      let isDragging = false;
+      const onStart = () => { isDragging = true; sfx.init(); };
+      const onMove = (clientX) => {
+        if (!isDragging) return;
+        const rect = tearZone.getBoundingClientRect();
+        let pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+        progress.style.width = pct + '%';
+        handle.style.left = `calc(${pct}% - 14px)`;
+        if (Math.random() > 0.4) spawnParticles(clientX, rect.top + rect.height / 2, '#00f5d4', 3);
+        if (pct >= 82) {
+          isDragging = false;
+          progress.style.width = '100%';
+          initiateSummon(5);
+        }
+      };
+      const onEnd = () => {
+        if (!isDragging) return;
+        isDragging = false;
+        progress.style.width = '0%';
+        handle.style.left = '8px';
+      };
+      tearZone.addEventListener('mousedown', onStart);
+      window.addEventListener('mousemove', (e) => onMove(e.clientX));
+      window.addEventListener('mouseup', onEnd);
+      tearZone.addEventListener('touchstart', onStart, { passive: true });
+      window.addEventListener('touchmove', (e) => onMove(e.touches[0].clientX), { passive: true });
+      window.addEventListener('touchend', onEnd);
+    }
+
+    async function initiateSummon(count = 5) {
+      const isLimBanner = activeBanner === 'LIMITED_BANNER';
+      const ticketKey = isLimBanner ? 'limitedTickets' : 'normalTickets';
+      const ticketIcon = isLimBanner ? '🎟️' : '🎫';
+
+      if (!gameState.sandboxMode) {
+        if (gameState.currencies[ticketKey] < count) {
+          showToast(`❌ Không đủ Vé! Cần ${count} ${ticketIcon}`);
+          return;
+        }
+        gameState.currencies[ticketKey] -= count;
+      }
+
+      currentPullBatch = [];
+      for (let i = 0; i < count; i++) currentPullBatch.push(rollSingleCardWithPity());
+      await saveGameState();
+      updateAllUI();
+      checkAchievements();
+
+      const rarities = currentPullBatch.map(x => x.card.rarity);
+      let trueHighest = 'NORMAL';
+      if (rarities.includes('UNIQUE')) trueHighest = 'UNIQUE';
+      else if (rarities.includes('LIMITED')) trueHighest = 'LIMITED';
+      else if (rarities.includes('SR')) trueHighest = 'SR';
+
+      const packEl = document.getElementById('booster-pack');
+      const auraHint = document.getElementById('pack-aura-hint');
+      packEl.classList.add('pack-shaking');
+
+      const isFakeoutPack = (trueHighest === 'LIMITED' || trueHighest === 'UNIQUE') && Math.random() < 0.26 && !gameState.skipAnim;
+
+      if (isFakeoutPack) {
+        applyPackAuraVisual('NORMAL');
+        auraHint.textContent = '🔹 NĂNG LƯỢNG BÌNH THƯỜNG... KHOAN ĐÃ?!';
+        sfx.playPackTear('NORMAL');
+        setTimeout(() => {
+          sfx.playFakeoutLightning();
+          packEl.classList.remove('pack-shaking');
+          packEl.classList.add('pack-fakeout-surge');
+          applyPackAuraVisual(trueHighest);
+          auraHint.textContent = trueHighest === 'UNIQUE' ? '⚡ ĐỘT BIẾN 1/1!! ⚡' : '⚡ LẬT KÈO LIMITED!! ⚡';
+          const rect = packEl.getBoundingClientRect();
+          spawnShockwave(rect.left + rect.width / 2, rect.top + rect.height / 2, trueHighest === 'UNIQUE' ? '#ffd166' : '#00f5d4');
+          spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, '#ffd166', 70);
+          setTimeout(() => {
+            packEl.classList.remove('pack-fakeout-surge');
+            triggerAnticipationFlash(trueHighest);
+            renderRevealStage(trueHighest);
+          }, 620);
+        }, 400);
+      } else {
+        applyPackAuraVisual(trueHighest);
+        sfx.playPackTear(trueHighest);
+        setTimeout(() => {
+          packEl.classList.remove('pack-shaking');
+          if (!gameState.skipAnim) triggerAnticipationFlash(trueHighest);
+          renderRevealStage(trueHighest);
+        }, gameState.skipAnim ? 80 : 340);
+      }
+    }
+
+    function applyPackAuraVisual(rarity) {
+      const packEl = document.getElementById('booster-pack');
+      packEl.classList.remove('pack-aura-NORMAL', 'pack-aura-SR', 'pack-aura-LIMITED', 'pack-aura-UNIQUE');
+      packEl.classList.add(`pack-aura-${rarity}`);
+    }
+
+    function triggerAnticipationFlash(highestRarity) {
+      if (gameState.skipAnim) return;
+      const flash = document.getElementById('flash-overlay');
+      const wrapper = document.getElementById('app-wrapper');
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      if (highestRarity === 'UNIQUE') {
+        flash.style.background = 'radial-gradient(circle, #ffffff 0%, #fde047 50%, #ff0080 100%)';
+        flash.style.opacity = '0.96';
+        wrapper.classList.add('mega-shake');
+        spawnShockwave(cx, cy, '#ffd166');
+        spawnParticles(cx, cy, '#ffd166', 110);
+      } else if (highestRarity === 'LIMITED') {
+        flash.style.background = 'radial-gradient(circle, #ffffff 0%, #00f5d4 60%, #ff2a85 100%)';
+        flash.style.opacity = '0.82';
+        wrapper.classList.add('mega-shake');
+        spawnShockwave(cx, cy, '#00f5d4');
+        spawnParticles(cx, cy, '#00f5d4', 80);
+      } else if (highestRarity === 'SR') {
+        flash.style.background = 'radial-gradient(circle, rgba(192,132,252,0.72) 0%, transparent 75%)';
+        flash.style.opacity = '0.65';
+        spawnShockwave(cx, cy, '#c084fc');
+      } else {
+        flash.style.background = 'radial-gradient(circle, rgba(255,255,255,0.38) 0%, transparent 70%)';
+        flash.style.opacity = '0.4';
+      }
+      setTimeout(() => {
+        flash.style.opacity = '0';
+        wrapper.classList.remove('mega-shake');
+      }, 580);
+    }
+
+    function renderRevealStage(highestRarity) {
+      flippedCount = 0;
+      document.getElementById('pack-stage').classList.add('hidden');
+      const revealStage = document.getElementById('reveal-stage');
+      revealStage.classList.remove('hidden');
+      revealStage.classList.add('flex');
+      document.getElementById('btn-flip-all').classList.remove('hidden');
+      document.getElementById('btn-next-pack').classList.add('hidden');
+
+      const totalStardustEarned = currentPullBatch.reduce((sum, item) => sum + item.dissolvedStardust, 0);
+      const dissolveBadge = document.getElementById('dissolve-summary-badge');
+      if (totalStardustEarned > 0) {
+        dissolveBadge.textContent = `✨ Phân giải thẻ trùng: +${totalStardustEarned} Bụi Ánh Sao`;
+        dissolveBadge.classList.remove('hidden');
+      } else dissolveBadge.classList.add('hidden');
+
+      const banner = document.getElementById('pack-aura-banner');
+      if (highestRarity === 'UNIQUE') {
+        banner.className = 'px-5 py-1.5 rounded-full text-xs font-black tracking-wider uppercase border border-amber-400 bg-amber-500/20 text-amber-200 shadow-lg animate-bounce';
+        banner.textContent = '★ PHÁT HIỆN NĂNG LƯỢNG ĐỘC BẢN 1/1! ★';
+      } else if (highestRarity === 'LIMITED') {
+        banner.className = 'px-5 py-1.5 rounded-full text-xs font-black tracking-wider uppercase border border-teal-400 bg-teal-500/20 text-teal-200 shadow-lg';
+        banner.textContent = '◆ CÓ THẺ LIMITED! ◆';
+      } else {
+        banner.className = 'px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase border border-white/15 bg-white/5 text-slate-300';
+        banner.textContent = 'Rê góc phải trên để hé nhìn, hoặc bấm để lật!';
+      }
+
+      const grid = document.getElementById('pack-cards-grid');
+      grid.innerHTML = '';
+      currentPullBatch.forEach((item, idx) => {
+        const { card, instance, dissolvedStardust, isFakeoutCard } = item;
+        const visualBackRarity = isFakeoutCard ? 'SR' : card.rarity;
+        const glowBack = visualBackRarity === 'UNIQUE' ? 'border-amber-400 shadow-[0_0_25px_rgba(255,209,102,0.7)]' :
+          visualBackRarity === 'LIMITED' ? 'border-teal-400 shadow-[0_0_22px_rgba(0,245,212,0.5)]' :
+          visualBackRarity === 'SR' ? 'border-purple-400/80 shadow-[0_0_15px_rgba(168,85,247,0.35)]' : 'border-white/20';
+        const peekColor = visualBackRarity === 'UNIQUE' ? '#ffd166' : visualBackRarity === 'LIMITED' ? '#00f5d4' : visualBackRarity === 'SR' ? '#c084fc' : '#64748b';
+        const cardSlot = document.createElement('div');
+        cardSlot.className = 'card-scene w-full max-w-[210px] aspect-[2/2.9]';
+        cardSlot.innerHTML = `
+          <div id="reveal-flipper-${idx}" onclick="flipSingleRevealCard(${idx})" class="card-flipper">
+            <div onmousemove="handleCornerPeek(event, this, '${peekColor}')" onmouseleave="resetCornerPeek(this)"
+              class="card-face card-back-interactive bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-950 border-2 ${glowBack} flex flex-col items-center justify-center p-4 relative group">
+              <div class="corner-peek-flap" style="--peek-glow: ${peekColor};"></div>
+              <span class="corner-peek-hint opacity-0 transition-opacity absolute top-2 left-2 font-mono-code text-[9px] text-cyan-300 bg-black/60 px-1.5 py-0.5 rounded">↗ HÉ GÓC</span>
+              <div class="w-14 h-14 rounded-full border border-dashed border-white/25 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">✦</div>
+              <span class="mt-3 font-mono-code text-[10px] tracking-widest text-slate-400 uppercase">CHẠM ĐỂ LẬT</span>
+            </div>
+            <div id="reveal-front-${idx}" class="card-face card-front">
+              ${buildCardMarkup(card, instance, dissolvedStardust)}
+            </div>
+          </div>`;
+        grid.appendChild(cardSlot);
+      });
+      attach3DTiltHandlers(grid);
+
+      if (gameState.skipAnim) {
+        setTimeout(() => flipAllCards(), 60);
+      }
+    }
+
+    function handleCornerPeek(e, el, glowColor) {
+      const rect = el.getBoundingClientRect();
+      const dist = Math.hypot(rect.right - e.clientX, e.clientY - rect.top);
+      const flap = el.querySelector('.corner-peek-flap');
+      if (!flap) return;
+      if (dist < 115) {
+        const size = Math.round(16 + (1 - dist / 115) * 58);
+        flap.style.setProperty('--peek-size', `${size}px`);
+        flap.style.setProperty('--peek-glow', glowColor);
+      } else flap.style.setProperty('--peek-size', '0px');
+    }
+
+    function resetCornerPeek(el) {
+      const flap = el.querySelector('.corner-peek-flap');
+      if (flap) flap.style.setProperty('--peek-size', '0px');
+    }
+
+    function flipSingleRevealCard(idx, skipCinematic = false) {
+      const flipper = document.getElementById(`reveal-flipper-${idx}`);
+      if (!flipper || flipper.classList.contains('is-flipped')) return;
+      const item = currentPullBatch[idx];
+      const { card, instance, isFakeoutCard } = item;
+
+      if (isFakeoutCard && !item.shatterDone && !gameState.skipAnim) {
+        item.shatterDone = true;
+        flipper.classList.add('is-flipped');
+        const frontEl = document.getElementById(`reveal-front-${idx}`);
+        const fakeNormal = DEFAULT_CARDS.find(c => c.rarity === 'NORMAL');
+        frontEl.innerHTML = buildCardMarkup(fakeNormal, null);
+        setTimeout(() => {
+          sfx.playGlassShatter();
+          const rect = flipper.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          spawnParticles(cx, cy, '#ffffff', 50);
+          spawnShockwave(cx, cy, card.rarity === 'UNIQUE' ? '#ffd166' : '#00f5d4');
+          frontEl.innerHTML = `<div class="glass-crack-overlay"></div>` + buildCardMarkup(card, instance);
+          attach3DTiltHandlers(frontEl);
+          setTimeout(() => triggerCinematicCardSlam(idx, card, instance, true), 240);
+        }, 400);
+        markCardFlippedCount();
+        return;
+      }
+
+      if (!skipCinematic && !gameState.skipAnim && (card.rarity === 'UNIQUE' || card.rarity === 'LIMITED')) {
+        triggerCinematicCardSlam(idx, card, instance, false);
+        return;
+      }
+
+      flipper.classList.add('is-flipped');
+      sfx.playFlip(card.rarity);
+      const rect = flipper.getBoundingClientRect();
+      if (card.rarity === 'SR' || card.rarity === 'RARE') spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, '#c084fc', 24);
+      markCardFlippedCount();
+    }
+
+    function markCardFlippedCount() {
+      flippedCount++;
+      if (flippedCount >= currentPullBatch.length) {
+        document.getElementById('btn-flip-all').classList.add('hidden');
+        document.getElementById('btn-next-pack').classList.remove('hidden');
+      }
+    }
+
+    function triggerCinematicCardSlam(idx, card, instance, wasShatterFakeout = false, bannerLabel = null) {
+      if (gameState.skipAnim) {
+        if (idx !== null) {
+          const flipper = document.getElementById(`reveal-flipper-${idx}`);
+          if (flipper && !flipper.classList.contains('is-flipped')) {
+            flipper.classList.add('is-flipped');
+            markCardFlippedCount();
+          }
+        }
+        sfx.playFlip(card.rarity);
+        return;
+      }
+      const isUnique = card.rarity === 'UNIQUE';
+      const stage = document.getElementById('cinematic-stage');
+      const rays = document.getElementById('cinematic-rays');
+      const ring = document.getElementById('cinematic-ring');
+      const statusText = document.getElementById('cinematic-status-text');
+      const slot = document.getElementById('cinematic-card-slot');
+      const quoteBox = document.getElementById('cinematic-quote');
+      const continueBtn = document.getElementById('cinematic-continue-btn');
+
+      rays.style.opacity = '0';
+      rays.className = 'god-rays ' + (isUnique ? 'unique-rays' : 'limited-rays');
+      ring.className = 'magic-ring ' + (isUnique ? 'text-amber-300' : 'text-teal-300');
+      statusText.textContent = bannerLabel || (wasShatterFakeout ? '💥 VỠ KÍNH LẬT KÈO!!' : isUnique ? '⚠️ TÍN HIỆU 1/1 ⚠️' : '◆ GIẢI PHONG ẤN LIMITED ◆');
+      statusText.className = `font-mono-code text-xs sm:text-sm font-black tracking-[0.2em] uppercase mb-5 animate-pulse ${isUnique ? 'text-amber-300' : 'text-teal-300'}`;
+      quoteBox.classList.add('hidden');
+      continueBtn.classList.add('hidden');
+      slot.innerHTML = `
+        <div class="w-full h-full rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 border-2 ${isUnique ? 'border-amber-300 shadow-[0_0_50px_rgba(255,209,102,0.85)]' : 'border-teal-300 shadow-[0_0_45px_rgba(0,245,212,0.75)]'} flex flex-col items-center justify-center p-6 card-charging">
+          <div class="text-5xl mb-3">${isUnique ? '👑' : '💠'}</div>
+          <div class="font-mono-code text-xs tracking-widest uppercase text-white font-bold">UNSEALING...</div>
+        </div>`;
+      stage.classList.add('active');
+      sfx.playTensionRiser(0.8, isUnique);
+
+      setTimeout(() => {
+        const cx = window.innerWidth / 2;
+        const cy = window.innerHeight / 2;
+        const flash = document.getElementById('flash-overlay');
+        flash.style.background = isUnique ? 'radial-gradient(circle, #ffffff 0%, #fde047 55%, #ff0080 100%)' : 'radial-gradient(circle, #ffffff 0%, #00f5d4 60%, #3b82f6 100%)';
+        flash.style.opacity = '0.95';
+        setTimeout(() => { flash.style.opacity = '0'; }, 520);
+        stage.classList.add('mega-shake');
+        setTimeout(() => stage.classList.remove('mega-shake'), 650);
+        spawnShockwave(cx, cy, isUnique ? '#ffd166' : '#00f5d4');
+        spawnParticles(cx, cy, isUnique ? '#ffd166' : '#00f5d4', isUnique ? 130 : 90);
+        sfx.playFlip(card.rarity);
+        if (card.voiceAudio) sfx.playVoiceLine(card.voiceAudio);
+        rays.style.opacity = '1';
+        statusText.textContent = bannerLabel || (isUnique ? '★ 1/1 MASTERPIECE ★' : '◆ LIMITED EDITION ◆');
+        slot.innerHTML = `<div class="card-scene w-full h-full card-slam-impact">${buildCardMarkup(card, instance)}</div>`;
+        attach3DTiltHandlers(slot);
+        if (card.quote) {
+          quoteBox.textContent = card.quote;
+          quoteBox.classList.remove('hidden');
+        }
+        continueBtn.classList.remove('hidden');
+        if (idx !== null) {
+          const underlyingFlipper = document.getElementById(`reveal-flipper-${idx}`);
+          if (underlyingFlipper && !underlyingFlipper.classList.contains('is-flipped')) {
+            underlyingFlipper.classList.add('is-flipped');
+            markCardFlippedCount();
+          }
+        }
+      }, 780);
+    }
+
+    function closeCinematicStage() { document.getElementById('cinematic-stage').classList.remove('active'); }
+
+    function flipAllCards() {
+      let highestUnflippedIdx = -1;
+      let highestRank = 0;
+      const rankMap = { NORMAL: 1, RARE: 2, SR: 3, LIMITED: 4, UNIQUE: 5 };
+      currentPullBatch.forEach((item, idx) => {
+        const flipper = document.getElementById(`reveal-flipper-${idx}`);
+        if (flipper && !flipper.classList.contains('is-flipped')) {
+          const r = rankMap[item.card.rarity] || 1;
+          if (r >= 4 && r >= highestRank) {
+            highestRank = r;
+            highestUnflippedIdx = idx;
+          }
+        }
+      });
+      currentPullBatch.forEach((item, idx) => {
+        if (idx === highestUnflippedIdx) return;
+        setTimeout(() => flipSingleRevealCard(idx, true), gameState.skipAnim ? 20 : idx * 70);
+      });
+      if (highestUnflippedIdx !== -1) {
+        setTimeout(() => flipSingleRevealCard(highestUnflippedIdx, false), gameState.skipAnim ? 40 : 280);
+      }
+    }
+
+    function resetToPackStage() {
+      document.getElementById('tear-progress').style.width = '0%';
+      document.getElementById('tear-handle').style.left = '8px';
+      applyPackAuraVisual('NORMAL');
+      document.getElementById('pack-aura-hint').textContent = '✨ SẴN SÀNG TRIỆU HỒI';
+      document.getElementById('reveal-stage').classList.add('hidden');
+      document.getElementById('reveal-stage').classList.remove('flex');
+      document.getElementById('pack-stage').classList.remove('hidden');
+    }
+
+    /* ========================================================================
+       6. BLINDBOX
+       ======================================================================== */
+    function generateFreshBlindboxTray() {
+      const availableHigh = gameState.cards.filter(c => (c.rarity === 'UNIQUE' || c.rarity === 'LIMITED') && isCardAvailable(c));
+      const srPool = gameState.cards.filter(c => c.rarity === 'SR');
+      const rarePool = gameState.cards.filter(c => c.rarity === 'RARE');
+      const normPool = gameState.cards.filter(c => c.rarity === 'NORMAL');
+      const boxes = [];
+      const prizeCard = availableHigh.length > 0 ? availableHigh[Math.floor(Math.random() * availableHigh.length)] : srPool[0];
+      boxes.push({ cardId: prizeCard.id, opened: false, shakenHint: null, instance: null });
+      for (let i = 0; i < 3; i++) boxes.push({ cardId: srPool[Math.floor(Math.random() * srPool.length)].id, opened: false, shakenHint: null, instance: null });
+      for (let i = 0; i < 3; i++) boxes.push({ cardId: rarePool[Math.floor(Math.random() * rarePool.length)].id, opened: false, shakenHint: null, instance: null });
+      for (let i = 0; i < 2; i++) boxes.push({ cardId: normPool[Math.floor(Math.random() * normPool.length)].id, opened: false, shakenHint: null, instance: null });
+      for (let i = boxes.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [boxes[i], boxes[j]] = [boxes[j], boxes[i]];
+      }
+      gameState.blindboxTray = { shakesRemaining: 2, boxes };
+    }
+
+    async function resetBlindboxTray(chargeCost = false) {
+      if (chargeCost && !gameState.sandboxMode) {
+        if (gameState.currencies.stardust < 50) {
+          showToast('❌ Cần 50✨ để đổi khay!');
+          return;
+        }
+        gameState.currencies.stardust -= 50;
+      }
+      generateFreshBlindboxTray();
+      await saveGameState();
+      updateAllUI();
+      showToast('📦 Đã bày khay 9 hộp mới!');
+    }
+
+    async function shakeBlindbox(idx) {
+      const tray = gameState.blindboxTray;
+      const box = tray.boxes[idx];
+      if (box.opened || box.shakenHint) return;
+      if (tray.shakesRemaining <= 0) {
+        showToast('⚠️ Hết 2 lượt Lắc Thử!');
+        return;
+      }
+      tray.shakesRemaining -= 1;
+      const card = gameState.cards.find(c => c.id === box.cardId) || gameState.cards[0];
+      const isHeavy = card.rarity === 'UNIQUE' || card.rarity === 'LIMITED';
+      const isMedium = card.rarity === 'SR';
+      sfx.playBoxShake(isHeavy);
+      const boxEl = document.getElementById(`blindbox-card-${idx}`);
+      if (boxEl) boxEl.classList.add('box-shaking');
+      setTimeout(async () => {
+        if (boxEl) boxEl.classList.remove('box-shaking');
+        if (isHeavy) box.shakenHint = '🔊 Nặng đầm, tiếng kim loại — Có thể LIMITED / 1/1!';
+        else if (isMedium) box.shakenHint = '🔔 Hơi nặng, tiếng trầm — Khả năng cao SR!';
+        else box.shakenHint = '🍃 Nhẹ tênh — Thường / Rare.';
+        await saveGameState();
+        renderBlindboxGrid();
+      }, 400);
+    }
+
+    async function openBlindbox(idx) {
+      const tray = gameState.blindboxTray;
+      const box = tray.boxes[idx];
+      if (box.opened) return;
+      if (!gameState.sandboxMode) {
+        if (gameState.currencies.limitedTickets < 1) {
+          showToast('❌ Cần 1 Vé Giới Hạn 🎟️!');
+          return;
+        }
+        gameState.currencies.limitedTickets -= 1;
+      }
+      let card = gameState.cards.find(c => c.id === box.cardId) || gameState.cards[0];
+      if (!isCardAvailable(card)) card = gameState.cards.find(c => c.rarity === 'SR') || gameState.cards[0];
+      box.opened = true;
+      const instance = mintCardInstance(card, 'Khui Hộp Blindbox');
+      box.instance = instance;
+      const remainingClosed = tray.boxes.filter(b => !b.opened).length;
+      let lastOneAwarded = null;
+      if (remainingClosed === 0) {
+        const availableLim = gameState.cards.filter(c => (c.rarity === 'LIMITED' || c.rarity === 'UNIQUE') && isCardAvailable(c));
+        const bonusCard = availableLim.length > 0 ? availableLim[Math.floor(Math.random() * availableLim.length)] : gameState.cards.find(c => c.rarity === 'SR');
+        lastOneAwarded = { card: bonusCard, instance: mintCardInstance(bonusCard, 'Giải Chót LAST ONE') };
+        gameState.stats.lastOneCount = (gameState.stats.lastOneCount || 0) + 1;
+      }
+      await saveGameState();
+      updateAllUI();
+      checkAchievements();
+      if (lastOneAwarded) triggerCinematicCardSlam(null, lastOneAwarded.card, lastOneAwarded.instance, false, '🏆 GIẢI CHÓT LAST ONE!! 🏆');
+      else if (card.rarity === 'UNIQUE' || card.rarity === 'LIMITED') triggerCinematicCardSlam(null, card, instance, false);
+      else {
+        sfx.playFlip(card.rarity);
+        showToast(`📦 Mở hộp #${idx + 1}: ${card.name}!`);
+      }
+    }
+
+    function renderBlindboxGrid() {
+      const tray = gameState.blindboxTray;
+      if (!tray) return;
+      document.getElementById('ui-blindbox-shakes').textContent = `${tray.shakesRemaining} / 2`;
+      const closedCount = tray.boxes.filter(b => !b.opened).length;
+      const grid = document.getElementById('blindbox-grid');
+      grid.innerHTML = tray.boxes.map((box, idx) => {
+        if (box.opened && box.instance) {
+          const card = gameState.cards.find(c => c.id === box.instance.cardId) || gameState.cards[0];
+          return `
+            <div class="glass-panel rounded-3xl p-4 border border-white/10 flex flex-col items-center">
+              <div class="w-full flex justify-between text-[10px] font-mono-code text-slate-400 mb-2">
+                <span>HỘP #0${idx + 1}</span><span class="text-emerald-400">✓</span>
+              </div>
+              <div onclick="openInspector(gameState.cards.find(c=>c.id==='${card.id}'), gameState.inventory.find(i=>i.instanceId==='${box.instance.instanceId}'))" class="card-scene w-full max-w-[185px] aspect-[2/2.9] cursor-pointer">
+                ${buildCardMarkup(card, box.instance)}
+              </div>
+            </div>`;
+        }
+        const isLastBox = closedCount === 1;
+        return `
+          <div id="blindbox-card-${idx}" class="glass-panel rounded-3xl p-5 border ${isLastBox ? 'border-amber-400 shadow-[0_0_25px_rgba(255,209,102,0.35)]' : 'border-white/15 hover:border-cyan-400/50'} flex flex-col justify-between min-h-[260px] transition relative">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-code text-xs font-black text-slate-300">HỘP #0${idx + 1}</span>
+              ${isLastBox ? `<span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-mono-code text-[10px] font-black animate-pulse">★ LAST ONE</span>` : `<span class="font-mono-code text-[10px] text-cyan-300">SEALED</span>`}
+            </div>
+            <div class="my-auto flex flex-col items-center text-center py-4">
+              <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-600/30 to-cyan-500/20 border border-white/20 flex items-center justify-center text-4xl shadow-inner">🎁</div>
+              ${box.shakenHint ? `<div class="mt-3 p-2 rounded-xl bg-cyan-950/70 border border-cyan-400/35 text-[11px] text-cyan-200 leading-snug">${box.shakenHint}</div>` : `<div class="mt-3 text-[11px] text-slate-400">Chưa mở</div>`}
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="shakeBlindbox(${idx})" ${tray.shakesRemaining <= 0 || box.shakenHint ? 'disabled' : ''}
+                class="py-2.5 px-2 rounded-xl text-[11px] font-bold transition ${tray.shakesRemaining > 0 && !box.shakenHint ? 'bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-400/30' : 'bg-slate-900/50 text-slate-600 cursor-not-allowed'}">🫨 Lắc</button>
+              <button onclick="openBlindbox(${idx})" class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white text-[11px] font-black shadow-md transition active:scale-95">🔓 Khui</button>
+            </div>
+          </div>`;
+      }).join('');
+      attach3DTiltHandlers(grid);
+    }
+
+    /* ========================================================================
+       7. GRADING
+       ======================================================================== */
+    function renderGradingLab() {
+      const grid = document.getElementById('ungraded-cards-grid');
+      const ungraded = gameState.inventory.filter(inst => !inst.grade);
+      document.getElementById('ungraded-count-badge').textContent = `${ungraded.length} thẻ`;
+      if (ungraded.length === 0) {
+        grid.innerHTML = `<div class="col-span-full py-12 text-center text-xs text-slate-400">Tất cả thẻ đã ép vỉ hoặc kho trống!</div>`;
+        return;
+      }
+      grid.innerHTML = ungraded.map(inst => {
+        const card = gameState.cards.find(c => c.id === inst.cardId);
+        if (!card) return '';
+        const isSelected = selectedGradingInstanceId === inst.instanceId;
+        return `
+          <div onclick="selectCardForGrading('${inst.instanceId}')" class="p-2 rounded-2xl border transition cursor-pointer ${isSelected ? 'border-emerald-400 bg-emerald-500/15 ring-2 ring-emerald-400' : 'border-white/10 bg-slate-950/60 hover:border-white/30'}">
+            <div class="w-full aspect-[2/2.9] pointer-events-none">${buildCardMarkup(card, inst)}</div>
+          </div>`;
+      }).join('');
+    }
+
+    function selectCardForGrading(instanceId) {
+      selectedGradingInstanceId = instanceId;
+      const inst = gameState.inventory.find(i => i.instanceId === instanceId);
+      const card = inst ? gameState.cards.find(c => c.id === inst.cardId) : null;
+      if (!card || !inst) return;
+      const stage = document.getElementById('grading-scanner-stage');
+      stage.innerHTML = `<div class="w-[195px] h-[285px]">${buildCardMarkup(card, inst)}</div>`;
+      document.getElementById('grading-subgrades-box').classList.add('hidden');
+      const btn = document.getElementById('btn-run-grading');
+      btn.disabled = false;
+      const cost = gameState.currencies.gradeVouchers > 0 ? 90 : 100;
+      btn.textContent = `🔬 Quét & Đóng Slab (${cost}✨${gameState.currencies.gradeVouchers > 0 ? ' + voucher' : ''})`;
+      btn.className = 'w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-black text-sm shadow-lg transition active:scale-95 cursor-pointer';
+      renderGradingLab();
+    }
+
+    async function runCardGrading() {
+      if (!selectedGradingInstanceId) return;
+      const inst = gameState.inventory.find(i => i.instanceId === selectedGradingInstanceId);
+      const card = inst ? gameState.cards.find(c => c.id === inst.cardId) : null;
+      if (!inst || !card || inst.grade) return;
+      const cost = gameState.currencies.gradeVouchers > 0 ? 90 : 100;
+      if (!gameState.sandboxMode) {
+        if (gameState.currencies.stardust < cost) {
+          showToast(`❌ Cần ${cost}✨!`);
+          return;
+        }
+        gameState.currencies.stardust -= cost;
+        if (gameState.currencies.gradeVouchers > 0) gameState.currencies.gradeVouchers -= 1;
+      }
+      const btn = document.getElementById('btn-run-grading');
+      btn.disabled = true;
+      btn.textContent = '📡 ĐANG QUÉT LASER...';
+      const stage = document.getElementById('grading-scanner-stage');
+      stage.insertAdjacentHTML('beforeend', `<div class="laser-scan-beam"></div>`);
+      sfx.playLaserScan();
+      setTimeout(async () => {
+        const r = Math.random() * 100;
+        let grade = 'PSA 9';
+        let sub = { centering: '9.5', corners: '9.0', edges: '9.5', surface: '9.0' };
+        if (r < 15) {
+          grade = 'BGS 10 BLACK LABEL';
+          sub = { centering: '10', corners: '10', edges: '10', surface: '10' };
+        } else if (r < 50) {
+          grade = 'PSA 10 GEM MINT';
+          sub = { centering: '10', corners: '10', edges: '9.5', surface: '10' };
+        } else if (r < 84) {
+          grade = 'PSA 9';
+          sub = { centering: '9.0', corners: '9.5', edges: '9.0', surface: '9.0' };
+        } else {
+          grade = 'PSA 8';
+          sub = { centering: '8.5', corners: '8.0', edges: '8.5', surface: '8.5' };
+        }
+        inst.grade = grade;
+        inst.subgrades = sub;
+        inst.certId = 'CERT-' + Math.floor(10000000 + Math.random() * 90000000);
+        gameState.stats.gradedCount = (gameState.stats.gradedCount || 0) + 1;
+        await saveGameState();
+        updateAllUI();
+        checkAchievements();
+        const isBlackLabel = grade === 'BGS 10 BLACK LABEL';
+        sfx.playFlip(isBlackLabel ? 'UNIQUE' : 'LIMITED');
+        spawnParticles(window.innerWidth / 2, window.innerHeight / 2, isBlackLabel ? '#fde047' : '#34d399', isBlackLabel ? 95 : 55);
+        stage.innerHTML = `<div class="w-[205px] h-[300px]">${buildCardMarkup(card, inst)}</div>`;
+        const subBox = document.getElementById('grading-subgrades-box');
+        subBox.classList.remove('hidden');
+        subBox.innerHTML = `
+          <div class="font-black text-sm mb-1.5 ${isBlackLabel ? 'text-yellow-300' : 'text-emerald-300'}">★ ${grade} (${inst.certId})</div>
+          <div class="grid grid-cols-2 gap-1 text-slate-300">
+            <span>Centering: <b class="text-white">${sub.centering}</b></span>
+            <span>Corners: <b class="text-white">${sub.corners}</b></span>
+            <span>Edges: <b class="text-white">${sub.edges}</b></span>
+            <span>Surface: <b class="text-white">${sub.surface}</b></span>
+          </div>`;
+        selectedGradingInstanceId = null;
+        btn.textContent = '🔬 Quét & Đóng Slab (100✨)';
+        btn.className = 'w-full py-3.5 rounded-2xl bg-slate-800 text-slate-500 font-black text-sm transition cursor-not-allowed';
+        showToast(`🔬 Đã đóng vỉ: ${grade}!`);
+      }, 2100);
+    }
+
+    /* ========================================================================
+       8. AUCTION
+       ======================================================================== */
+    const BOT_COLLECTORS = [
+      { name: 'Whale_Akira', role: 'Whale', badge: '👑 Đại Gia', color: 'text-amber-300', maxMult: 2.9 },
+      { name: 'Kuro_Sniper', role: 'Sniper', badge: '🎯 Sniper 3s', color: 'text-rose-300', maxMult: 2.4 },
+      { name: 'Hunter_Mina', role: 'Bargain', badge: '🔍 Săn Rẻ', color: 'text-cyan-300', maxMult: 1.6 }
+    ];
+    let liveAuction = null;
+    let auctionInterval = null;
+    let consignSession = null;
+    let consignInterval = null;
+
+    function switchAuctionSubMode(mode) {
+      const buyView = document.getElementById('auction-buy-view');
+      const sellView = document.getElementById('auction-sell-view');
+      const btnBuy = document.getElementById('auc-sub-BUY');
+      const btnSell = document.getElementById('auc-sub-SELL');
+      if (mode === 'BUY') {
+        buyView.classList.remove('hidden');
+        sellView.classList.add('hidden');
+        btnBuy.className = 'px-4 py-2 rounded-xl text-xs font-black bg-rose-600 text-white transition';
+        btnSell.className = 'px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition';
+      } else {
+        buyView.classList.add('hidden');
+        sellView.classList.remove('hidden');
+        btnSell.className = 'px-4 py-2 rounded-xl text-xs font-black bg-emerald-600 text-slate-950 transition';
+        btnBuy.className = 'px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition';
+        renderConsignInventory();
+      }
+    }
+
+    function spawnNewBotAuctionLot() {
+      if (auctionInterval) clearInterval(auctionInterval);
+      const candidates = gameState.cards.filter(c => c.rarity === 'LIMITED' || c.rarity === 'SR' || c.rarity === 'UNIQUE');
+      const card = candidates[Math.floor(Math.random() * candidates.length)] || gameState.cards[0];
+      const serialNum = card.maxSupply ? Math.max(1, Math.floor(Math.random() * card.maxSupply) + 1) : null;
+      const gradeRoll = Math.random();
+      const grade = gradeRoll < 0.22 ? 'BGS 10 BLACK LABEL' : gradeRoll < 0.62 ? 'PSA 10 GEM MINT' : null;
+      const basePrice = card.rarity === 'UNIQUE' ? 650 : card.rarity === 'LIMITED' ? 300 : 130;
+      const finalBase = basePrice + (grade === 'BGS 10 BLACK LABEL' ? 280 : grade ? 110 : 0);
+      liveAuction = {
+        card,
+        mockInstance: { serialNumber: serialNum, maxSupply: card.maxSupply, grade, certId: grade ? 'CERT-' + Math.floor(10000000 + Math.random() * 89999999) : null },
+        currentBid: finalBase,
+        basePrice: finalBase,
+        highestBidder: 'Giá khởi điểm',
+        highestIsPlayer: false,
+        timeLeft: 28,
+        ended: false
+      };
+      const lotSlot = document.getElementById('auction-lot-card-slot');
+      lotSlot.innerHTML = `<div class="card-scene w-full h-full">${buildCardMarkup(card, liveAuction.mockInstance)}</div>`;
+      attach3DTiltHandlers(lotSlot);
+      document.getElementById('auction-lot-meta').innerHTML = `
+        <div class="font-bold text-xs text-white">${card.name}</div>
+        <div class="text-[11px] text-slate-400">${grade ? `Đã ép vỉ ${grade}` : 'Thẻ trần'}</div>`;
+      const feed = document.getElementById('auc-bid-feed');
+      feed.innerHTML = `<div class="text-slate-400">📢 Phiên mới! Giá khởi <b class="text-amber-300">${finalBase}✨</b></div>`;
+      updateAuctionUI();
+      setTimeout(() => triggerBotBidResponse(false), 1300);
+      auctionInterval = setInterval(() => {
+        if (!liveAuction || liveAuction.ended) return;
+        liveAuction.timeLeft -= 1;
+        if (liveAuction.timeLeft === 3 && liveAuction.highestIsPlayer) triggerBotBidResponse(true);
+        else if (liveAuction.timeLeft > 4 && Math.random() < 0.28 && liveAuction.highestIsPlayer) triggerBotBidResponse(false);
+        if (liveAuction.timeLeft <= 0) finalizeLiveAuction();
+        updateAuctionUI();
+      }, 1000);
+    }
+
+    function triggerBotBidResponse(isSniperMoment = false) {
+      if (!liveAuction || liveAuction.ended) return;
+      const bot = isSniperMoment ? BOT_COLLECTORS.find(b => b.role === 'Sniper') : BOT_COLLECTORS[Math.floor(Math.random() * BOT_COLLECTORS.length)];
+      const maxCap = Math.round(liveAuction.basePrice * bot.maxMult);
+      if (liveAuction.currentBid >= maxCap) {
+        appendAuctionFeed(`<span class="${bot.color}">${bot.name}</span>: Giá cao quá, rút lui!`);
+        return;
+      }
+      const step = bot.role === 'Whale' ? 65 : bot.role === 'Sniper' ? 40 : 28;
+      liveAuction.currentBid += step;
+      liveAuction.highestBidder = `${bot.name} (${bot.badge})`;
+      liveAuction.highestIsPlayer = false;
+      if (liveAuction.timeLeft <= 3) liveAuction.timeLeft += 2;
+      sfx.playAuctionPing(isSniperMoment);
+      appendAuctionFeed(isSniperMoment
+        ? `⚡ <b class="${bot.color}">${bot.name}</b> SNIPE lên <b class="text-amber-300">${liveAuction.currentBid}✨</b>!`
+        : `🔨 <b class="${bot.color}">${bot.name}</b> trả <b class="text-amber-300">${liveAuction.currentBid}✨</b>`);
+      updateAuctionUI();
+    }
+
+    function playerPlaceBid(increment) {
+      if (!liveAuction || liveAuction.ended) return;
+      const targetBid = liveAuction.currentBid + increment;
+      if (!gameState.sandboxMode && gameState.currencies.stardust < targetBid) {
+        showToast(`❌ Cần ít nhất ${targetBid}✨!`);
+        return;
+      }
+      liveAuction.currentBid = targetBid;
+      liveAuction.highestBidder = '🔥 BẠN';
+      liveAuction.highestIsPlayer = true;
+      if (liveAuction.timeLeft <= 3) liveAuction.timeLeft += 2;
+      sfx.playAuctionPing(false);
+      appendAuctionFeed(`✅ <b class="text-emerald-300">BẠN</b> đặt <b class="text-amber-300">${targetBid}✨</b>!`);
+      updateAuctionUI();
+      setTimeout(() => {
+        if (liveAuction && !liveAuction.ended && liveAuction.highestIsPlayer) triggerBotBidResponse(false);
+      }, 900 + Math.random() * 1200);
+    }
+
+    async function finalizeLiveAuction() {
+      if (!liveAuction || liveAuction.ended) return;
+      liveAuction.ended = true;
+      clearInterval(auctionInterval);
+      sfx.playGavelSlam();
+      if (liveAuction.highestIsPlayer) {
+        if (!gameState.sandboxMode) gameState.currencies.stardust -= liveAuction.currentBid;
+        const wonInstance = mintCardInstance(liveAuction.card, 'Thắng Đấu Giá AI');
+        if (liveAuction.mockInstance.grade) {
+          wonInstance.grade = liveAuction.mockInstance.grade;
+          wonInstance.certId = liveAuction.mockInstance.certId;
+        }
+        gameState.stats.auctionWins = (gameState.stats.auctionWins || 0) + 1;
+        await saveGameState();
+        updateAllUI();
+        checkAchievements();
+        appendAuctionFeed(`🎉 <b class="text-emerald-300">CHỐT!</b> Bạn thắng ${liveAuction.card.name} với ${liveAuction.currentBid}✨!`);
+        showToast(`🏆 Thắng đấu giá: ${liveAuction.card.name}!`);
+      } else {
+        appendAuctionFeed(`❌ <b class="text-rose-300">KẾT THÚC!</b> ${liveAuction.highestBidder} thắng.`);
+      }
+      updateAuctionUI();
+    }
+
+    function appendAuctionFeed(htmlMsg) {
+      const feed = document.getElementById('auc-bid-feed');
+      const line = document.createElement('div');
+      line.innerHTML = htmlMsg;
+      feed.prepend(line);
+    }
+
+    function updateAuctionUI() {
+      if (!liveAuction) return;
+      document.getElementById('auc-current-bid').textContent = liveAuction.currentBid;
+      document.getElementById('auc-highest-bidder').textContent = liveAuction.highestBidder;
+      document.getElementById('auction-timer-pill').textContent = liveAuction.ended ? 'ĐÃ KẾT THÚC' : `⏱ ${liveAuction.timeLeft}s`;
+    }
+
+    function renderConsignInventory() {
+      const grid = document.getElementById('consign-inventory-grid');
+      if (gameState.inventory.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center text-xs text-slate-500 py-8">Kho trống.</div>`;
+        return;
+      }
+      grid.innerHTML = gameState.inventory.map(inst => {
+        const card = gameState.cards.find(c => c.id === inst.cardId);
+        if (!card) return '';
+        return `
+          <div onclick="startConsignAuction('${inst.instanceId}')" class="p-2 rounded-2xl border border-white/10 hover:border-emerald-400/50 bg-slate-950/70 cursor-pointer transition">
+            <div class="w-full aspect-[2/2.9] pointer-events-none">${buildCardMarkup(card, inst)}</div>
+          </div>`;
+      }).join('');
+    }
+
+    function startConsignAuction(instanceId) {
+      if (consignInterval) clearInterval(consignInterval);
+      const inst = gameState.inventory.find(i => i.instanceId === instanceId);
+      const card = inst ? gameState.cards.find(c => c.id === inst.cardId) : null;
+      if (!inst || !card) return;
+      const startVal = (card.rarity === 'UNIQUE' ? 520 : card.rarity === 'LIMITED' ? 240 : card.rarity === 'SR' ? 95 : 38)
+        + (inst.grade === 'BGS 10 BLACK LABEL' ? 280 : inst.grade ? 100 : 0);
+      consignSession = { instanceId, card, currentOffer: startVal, buyerName: 'Giá sàn', rounds: 0 };
+      const feed = document.getElementById('consign-live-feed');
+      feed.innerHTML = `<div class="text-emerald-300">📢 Niêm yết <b>${card.name}</b> với giá <b>${startVal}✨</b>...</div>`;
+      document.getElementById('consign-timer').textContent = 'Đang đấu giá...';
+      const acceptBtn = document.getElementById('btn-accept-consign-offer');
+      acceptBtn.disabled = false;
+      acceptBtn.className = 'mt-4 w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-black text-sm shadow-lg transition cursor-pointer';
+      acceptBtn.textContent = `💰 Chốt (${startVal}✨)`;
+      consignInterval = setInterval(() => {
+        if (!consignSession || consignSession.rounds >= 6) {
+          clearInterval(consignInterval);
+          document.getElementById('consign-timer').textContent = 'Đã đạt trần Bot';
+          return;
+        }
+        consignSession.rounds += 1;
+        const bot = BOT_COLLECTORS[Math.floor(Math.random() * BOT_COLLECTORS.length)];
+        const bump = Math.round(startVal * (0.14 + Math.random() * 0.2));
+        consignSession.currentOffer += bump;
+        consignSession.buyerName = bot.name;
+        sfx.playAuctionPing(false);
+        const line = document.createElement('div');
+        line.innerHTML = `🔨 <b class="${bot.color}">${bot.name}</b> nâng lên <b class="text-amber-300">${consignSession.currentOffer}✨</b>!`;
+        feed.prepend(line);
+        acceptBtn.textContent = `💰 Chốt cho ${bot.name} (${consignSession.currentOffer}✨)`;
+      }, 1250);
+    }
+
+    async function acceptConsignOffer() {
+      if (!consignSession) return;
+      clearInterval(consignInterval);
+      const idx = gameState.inventory.findIndex(i => i.instanceId === consignSession.instanceId);
+      if (idx !== -1) gameState.inventory.splice(idx, 1);
+      gameState.showcase = gameState.showcase.map(id => (id === consignSession.instanceId ? null : id));
+      gameState.currencies.stardust += consignSession.currentOffer;
+      await saveGameState();
+      updateAllUI();
+      renderConsignInventory();
+      sfx.playGavelSlam();
+      showToast(`💰 Bán ${consignSession.card.name} +${consignSession.currentOffer}✨!`);
+      consignSession = null;
+      const btn = document.getElementById('btn-accept-consign-offer');
+      btn.disabled = true;
+      btn.className = 'mt-4 w-full py-3.5 rounded-2xl bg-slate-800 text-slate-500 font-black text-sm cursor-not-allowed';
+      btn.textContent = '💰 Chốt Bán';
+    }
+
+    /* ========================================================================
+       9. CARD RENDERER + 3D TILT
+       ======================================================================== */
+    function formatSerialBadge(card, instance) {
+      if (card.rarity === 'UNIQUE') return `<span class="serial-badge serial-UNIQUE font-mono-code text-[10px] font-extrabold px-2 py-0.5 rounded-md">★ 1/1 UNIQUE</span>`;
+      if (card.rarity === 'LIMITED' && instance && instance.serialNumber) {
+        const padLen = Math.max(3, String(card.maxSupply).length);
+        const numStr = String(instance.serialNumber).padStart(padLen, '0');
+        const maxStr = String(card.maxSupply).padStart(padLen, '0');
+        return `<span class="serial-badge serial-LIMITED font-mono-code text-[10px] font-extrabold px-2 py-0.5 rounded-md">#${numStr}/${maxStr}</span>`;
+      }
+      return `<span class="serial-badge font-mono-code text-[10px] font-bold px-2 py-0.5 rounded-md text-slate-300">${card.rarity}</span>`;
+    }
+
+    function buildCardMarkup(card, instance, dissolvedStardust = 0) {
+      let artHtml = '';
+      if (card.customImage) {
+        artHtml = `<img src="${card.customImage}" alt="${card.name}" class="parallax-bg w-full h-full object-cover" />`;
+      } else {
+        artHtml = `
+          <div class="parallax-bg absolute inset-0 w-full h-full">${card.bgSvg || ''}</div>
+          <div class="parallax-fg absolute inset-0 w-full h-full pointer-events-none">${card.fgSvg || ''}</div>`;
+      }
+      const dupeOverlay = dissolvedStardust > 0
+        ? `<div class="absolute bottom-2 right-2 z-20 px-2 py-0.5 rounded-md bg-amber-500/95 text-slate-950 font-mono-code text-[9px] font-black shadow-lg">TRÙNG → +${dissolvedStardust}✨</div>`
+        : '';
+      const innerCardHtml = `
+        <div class="card-tilt-wrapper rarity-${card.rarity} border-${card.rarity} bg-slate-950 flex flex-col justify-between select-none">
+          <div class="holo-foil"></div>
+          <div class="holo-glitter"></div>
+          <div class="card-glare"></div>
+          <div class="relative w-full h-[68%] overflow-hidden bg-slate-900">
+            ${artHtml}
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-black/30 pointer-events-none"></div>
+            <div class="absolute top-2 left-2 right-2 flex items-center justify-between gap-1 z-10">
+              ${formatSerialBadge(card, instance)}
+              ${card.voiceAudio ? `<span class="px-1.5 py-0.5 rounded bg-black/70 text-[9px] text-rose-300 border border-rose-400/30">🔊</span>` : ''}
+            </div>
+            ${dupeOverlay}
+          </div>
+          <div class="relative z-10 flex-1 px-2.5 py-2 bg-slate-950/95 flex flex-col justify-between border-t border-white/10">
+            <div>
+              <div class="font-black text-[11px] sm:text-xs text-white leading-tight line-clamp-1">${card.name}</div>
+              <div class="text-[9px] sm:text-[10px] text-slate-400 line-clamp-1 mt-0.5">${card.title || 'Anime Archive'}</div>
+            </div>
+            <div class="flex items-center justify-between pt-1 border-t border-white/10 font-mono-code text-[9px] sm:text-[10px]">
+              <span class="text-rose-300">ATK <b>${card.atk}</b></span>
+              <span class="text-sky-300">DEF <b>${card.def}</b></span>
+            </div>
+          </div>
+        </div>`;
+      if (instance && instance.grade) {
+        const isBlackLabel = instance.grade === 'BGS 10 BLACK LABEL';
+        return `
+          <div class="psa-slab ${isBlackLabel ? 'slab-BLACK_LABEL' : ''}">
+            <div class="slab-header-label ${isBlackLabel ? 'slab-label-BLACK_LABEL' : 'slab-label-PSA'}">
+              <span class="font-black truncate">${instance.grade}</span>
+              <span class="opacity-85 shrink-0">${instance.certId || 'CERT-99'}</span>
+            </div>
+            <div class="flex-1 min-h-0">${innerCardHtml}</div>
+          </div>`;
+      }
+      return innerCardHtml;
+    }
+
+    function attach3DTiltHandlers(container) {
+      const cards = container.querySelectorAll('.card-tilt-wrapper');
+      cards.forEach(card => {
+        const updateTilt = (clientX, clientY) => {
+          const rect = card.getBoundingClientRect();
+          const x = clientX - rect.left;
+          const y = clientY - rect.top;
+          const nx = (x / rect.width) - 0.5;
+          const ny = (y / rect.height) - 0.5;
+          const px = (x / rect.width) * 100;
+          const py = (y / rect.height) * 100;
+          const angle = Math.atan2(y - rect.height / 2, x - rect.width / 2) * (180 / Math.PI);
+          card.classList.add('active-tilt');
+          card.style.transform = `rotateX(${-ny * 26}deg) rotateY(${nx * 26}deg) scale3d(1.035, 1.035, 1.035)`;
+          card.style.setProperty('--mx', `${px}%`);
+          card.style.setProperty('--my', `${py}%`);
+          card.style.setProperty('--angle', `${angle}deg`);
+          card.style.setProperty('--px-bg', `${-nx * 11}px`);
+          card.style.setProperty('--py-bg', `${-ny * 11}px`);
+          card.style.setProperty('--px-fg', `${nx * 17}px`);
+          card.style.setProperty('--py-fg', `${ny * 17}px`);
+        };
+        const resetTilt = () => {
+          card.classList.remove('active-tilt');
+          card.style.transform = `rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+          card.style.setProperty('--px-bg', '0px');
+          card.style.setProperty('--py-bg', '0px');
+          card.style.setProperty('--px-fg', '0px');
+          card.style.setProperty('--py-fg', '0px');
+        };
+        card.addEventListener('mousemove', (e) => updateTilt(e.clientX, e.clientY));
+        card.addEventListener('mouseleave', resetTilt);
+        card.addEventListener('touchmove', (e) => { if (e.touches.length > 0) updateTilt(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+        card.addEventListener('touchend', resetTilt);
+      });
+    }
+
+    /* ========================================================================
+       10. VAULT + INSPECTOR
+       ======================================================================== */
+    function setCollectionFilter(rarity) {
+      currentFilter = rarity;
+      document.querySelectorAll('.filter-pill').forEach(btn => btn.classList.remove('ring-2', 'ring-white'));
+      const activeBtn = document.getElementById(`filter-${rarity}`);
+      if (activeBtn) activeBtn.classList.add('ring-2', 'ring-white');
+      renderVault();
+    }
+
+    function renderVault() {
+      document.getElementById('vault-total-badge').textContent = gameState.inventory.length;
+      const grid = document.getElementById('collection-grid');
+      const empty = document.getElementById('collection-empty');
+      grid.innerHTML = '';
+      const items = gameState.inventory.filter(inst => {
+        const card = gameState.cards.find(c => c.id === inst.cardId);
+        if (!card) return false;
+        if (currentFilter === 'GRADED') return Boolean(inst.grade);
+        return currentFilter === 'ALL' || card.rarity === currentFilter;
+      });
+      if (items.length === 0) empty.classList.remove('hidden');
+      else {
+        empty.classList.add('hidden');
+        items.forEach(inst => {
+          const card = gameState.cards.find(c => c.id === inst.cardId);
+          if (!card) return;
+          const wrapper = document.createElement('div');
+          wrapper.className = 'card-scene w-full aspect-[2/3] cursor-pointer';
+          wrapper.onclick = () => openInspector(card, inst);
+          wrapper.innerHTML = buildCardMarkup(card, inst);
+          grid.appendChild(wrapper);
+        });
+        attach3DTiltHandlers(grid);
+      }
+      const showcaseContainer = document.getElementById('showcase-pedestals');
+      showcaseContainer.innerHTML = [0, 1, 2].map(slotIdx => {
+        const instId = gameState.showcase[slotIdx];
+        const inst = gameState.inventory.find(i => i.instanceId === instId);
+        const card = inst ? gameState.cards.find(c => c.id === inst.cardId) : null;
+        if (card && inst) {
+          return `
+            <div class="glass-panel rounded-3xl p-4 border border-amber-400/30 flex flex-col items-center relative overflow-hidden">
+              <div class="pedestal-spotlight absolute inset-0"></div>
+              <div class="w-full flex items-center justify-between mb-2 z-10">
+                <span class="font-mono-code text-xs font-black text-amber-300">BỆ #0${slotIdx + 1}</span>
+                <button onclick="openShowcasePicker(${slotIdx})" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold">Đổi</button>
+              </div>
+              <div onclick="openInspector(gameState.cards.find(c=>c.id==='${card.id}'), gameState.inventory.find(i=>i.instanceId==='${inst.instanceId}'))" class="card-scene w-full max-w-[215px] aspect-[2/3] cursor-pointer z-10 my-1">
+                ${buildCardMarkup(card, inst)}
+              </div>
+              <div class="mt-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-[10px] font-mono-code font-bold text-amber-200 z-10 truncate max-w-full">${card.name}</div>
+            </div>`;
+        }
+        return `
+          <div onclick="openShowcasePicker(${slotIdx})" class="glass-panel rounded-3xl p-5 border border-dashed border-white/20 hover:border-amber-400/50 flex flex-col items-center justify-center min-h-[340px] cursor-pointer transition group">
+            <div class="w-14 h-14 rounded-full bg-white/5 group-hover:bg-amber-500/20 border border-white/15 flex items-center justify-center text-2xl text-slate-400 group-hover:text-amber-300 transition">+</div>
+            <div class="mt-3 font-bold text-sm text-slate-300">Bệ #0${slotIdx + 1}</div>
+            <div class="text-xs text-slate-500 mt-1">Bấm chọn thẻ</div>
+          </div>`;
+      }).join('');
+      attach3DTiltHandlers(showcaseContainer);
+    }
+
+    function openInspector(card, inst) {
+      const modal = document.getElementById('inspector-modal');
+      const container = document.getElementById('inspector-card-container');
+      const badge = document.getElementById('inspector-serial-badge');
+      const meta = document.getElementById('inspector-meta');
+      const actions = document.getElementById('inspector-showcase-actions');
+      if (card.rarity === 'UNIQUE') {
+        badge.className = 'inline-block px-4 py-1 rounded-full font-mono-code text-xs font-black serial-UNIQUE mb-1';
+        badge.textContent = '★ ĐỘC BẢN 1/1 ★';
+      } else if (card.rarity === 'LIMITED') {
+        const padLen = Math.max(3, String(card.maxSupply).length);
+        badge.className = 'inline-block px-4 py-1 rounded-full font-mono-code text-xs font-black serial-LIMITED mb-1';
+        badge.textContent = `◆ #${String(inst.serialNumber).padStart(padLen, '0')}/${String(card.maxSupply).padStart(padLen, '0')}`;
+      } else {
+        badge.className = 'inline-block px-4 py-1 rounded-full font-mono-code text-xs font-bold bg-white/10 text-slate-200 mb-1';
+        badge.textContent = `● ${card.rarity}`;
+      }
+      container.innerHTML = `<div class="card-scene w-full h-full">${buildCardMarkup(card, inst)}</div>`;
+      attach3DTiltHandlers(container);
+      meta.innerHTML = `
+        <div class="text-sm font-bold text-white">${card.name} ${inst.grade ? `<span class="text-emerald-300 font-mono-code">[${inst.grade}]</span>` : ''}</div>
+        ${card.quote ? `<div class="text-xs italic text-amber-200 mt-1">${card.quote}</div>` : ''}
+        <div class="text-[11px] text-slate-400 mt-1">Sở hữu: <span class="font-mono-code text-slate-300">${inst.mintDate}</span></div>`;
+      actions.innerHTML = [0, 1, 2].map(slotIdx => `
+        <button onclick="mountToShowcase(${slotIdx}, '${inst.instanceId}')" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 text-amber-200 text-xs font-bold transition">🏆 Bệ #${slotIdx + 1}</button>
+      `).join('');
+      modal.classList.remove('hidden');
+      sfx.playFlip(card.rarity);
+      if (card.voiceAudio) sfx.playVoiceLine(card.voiceAudio);
+    }
+
+    function closeInspector() { document.getElementById('inspector-modal').classList.add('hidden'); }
+
+    async function mountToShowcase(slotIdx, instanceId) {
+      gameState.showcase[slotIdx] = instanceId;
+      await saveGameState();
+      renderVault();
+      closeInspector();
+      showToast(`🏆 Đã đặt lên Bệ #${slotIdx + 1}!`);
+    }
+
+    function openShowcasePicker(slotIdx) {
+      if (gameState.inventory.length === 0) {
+        showToast('📭 Chưa có thẻ!');
+        return;
+      }
+      document.getElementById('picker-slot-num').textContent = slotIdx + 1;
+      const grid = document.getElementById('showcase-picker-grid');
+      grid.innerHTML = gameState.inventory.map(inst => {
+        const card = gameState.cards.find(c => c.id === inst.cardId);
+        if (!card) return '';
+        return `
+          <div onclick="mountToShowcase(${slotIdx}, '${inst.instanceId}'); closeShowcasePicker();" class="card-scene w-full aspect-[2/3] cursor-pointer hover:scale-105 transition-transform">
+            ${buildCardMarkup(card, inst)}
+          </div>`;
+      }).join('');
+      document.getElementById('showcase-picker-modal').classList.remove('hidden');
+    }
+
+    function closeShowcasePicker() { document.getElementById('showcase-picker-modal').classList.add('hidden'); }
+
+    function openLedgerModal() {
+      const content = document.getElementById('ledger-modal-content');
+      const limitedCards = gameState.cards.filter(c => c.rarity === 'UNIQUE' || c.rarity === 'LIMITED');
+      content.innerHTML = limitedCards.map(card => {
+        const minted = getMintedCount(card.id);
+        const max = card.maxSupply;
+        const remaining = Math.max(0, max - minted);
+        const soldOut = remaining === 0;
+        const pct = (minted / max) * 100;
+        return `
+          <div class="p-3.5 rounded-2xl border ${soldOut ? 'bg-slate-900/40 border-white/5 opacity-60' : 'bg-slate-900/90 border-white/15'}">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-black ${card.rarity === 'UNIQUE' ? 'text-amber-300' : 'text-teal-300'}">
+                ${card.rarity === 'UNIQUE' ? '★ 1/1' : '◆ LIMITED'} • ${card.name}
+              </span>
+              <span class="font-mono-code text-[11px] font-bold px-2 py-0.5 rounded ${soldOut ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/20 text-emerald-300'}">
+                ${soldOut ? 'SOLD OUT' : `CÒN ${remaining}/${max}`}
+              </span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill ${card.rarity === 'UNIQUE' ? 'bg-amber-400' : 'bg-teal-400'}" style="width: ${pct}%"></div></div>
+          </div>`;
+      }).join('');
+      document.getElementById('ledger-modal').classList.remove('hidden');
+    }
+
+    function closeLedgerModal() { document.getElementById('ledger-modal').classList.add('hidden'); }
+
+    function openHistoryModal() {
+      const tbody = document.getElementById('gacha-log-tbody');
+      if (gameState.history.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-500">Chưa có lịch sử.</td></tr>`;
+      } else {
+        tbody.innerHTML = gameState.history.slice(0, 150).map(row => {
+          const style = row.rarity === 'UNIQUE' ? 'text-amber-300 font-black' : row.rarity === 'LIMITED' ? 'text-teal-300 font-bold' : 'text-slate-300';
+          const serial = row.rarity === 'UNIQUE' ? ' [1/1]' : row.serialNumber ? ` [#${String(row.serialNumber).padStart(3, '0')}/${String(row.maxSupply).padStart(3, '0')}]` : '';
+          return `
+            <tr class="hover:bg-white/5">
+              <td class="py-2 px-3 font-mono-code text-slate-500">#${row.pullNumber}</td>
+              <td class="py-2 px-3 ${style}">${row.cardName}<span class="font-mono-code text-[10px]">${serial}</span></td>
+              <td class="py-2 px-3 font-mono-code ${style}">${row.rarity}</td>
+              <td class="py-2 px-3 text-slate-400">${row.source}</td>
+              <td class="py-2 px-3 text-right font-mono-code text-slate-400">${row.time}</td>
+            </tr>`;
+        }).join('');
+      }
+      document.getElementById('history-modal').classList.remove('hidden');
+    }
+
+    function closeHistoryModal() { document.getElementById('history-modal').classList.add('hidden'); }
+
+    /* ========================================================================
+       11. STUDIO + SHOP + ACHIEVEMENTS + QoL
+       ======================================================================== */
+    function handleRaritySelectChange() {
+      const rarity = document.getElementById('inp-card-rarity').value;
+      const wrapper = document.getElementById('supply-input-wrapper');
+      const supplyInp = document.getElementById('inp-card-supply');
+      if (rarity === 'UNIQUE') {
+        wrapper.classList.remove('hidden');
+        supplyInp.value = 1;
+        supplyInp.disabled = true;
+      } else if (rarity === 'LIMITED') {
+        wrapper.classList.remove('hidden');
+        supplyInp.disabled = false;
+        if (Number(supplyInp.value) <= 1) supplyInp.value = 10;
+      } else wrapper.classList.add('hidden');
+    }
+
+    function handleMainImageUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const scale = Math.min(1, 540 / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          uploadMainImg = canvas.toDataURL(file.type === 'image/png' ? 'image/png' : 'image/webp', 0.86);
+          showToast('✅ Đã nạp ảnh!');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleVoiceUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        uploadVoiceAudio = ev.target.result;
+        showToast('🔊 Đã nạp voice!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function handleCreateCustomCard(e) {
+      e.preventDefault();
+      const name = document.getElementById('inp-card-name').value.trim().toUpperCase();
+      const title = document.getElementById('inp-card-title').value.trim() || 'Thẻ Tùy Chỉnh';
+      const quote = document.getElementById('inp-card-quote').value.trim();
+      const rarity = document.getElementById('inp-card-rarity').value;
+      let maxSupply = null;
+      if (rarity === 'UNIQUE') maxSupply = 1;
+      else if (rarity === 'LIMITED') maxSupply = Math.max(1, Number(document.getElementById('inp-card-supply').value) || 10);
+      const fallbackLayers = generateAnimeLayers({
+        bg1: '#311042', bg2: '#0f172a', hairColor: '#f472b6', eyeColor: '#38bdf8', accent: '#ffd166', symbol: '★', archetype: 'cust_' + Date.now()
+      });
+      gameState.cards.unshift({
+        id: 'custom_' + Date.now(),
+        name, title,
+        quote: quote || null,
+        rarity,
+        isRateUp: rarity === 'UNIQUE' || rarity === 'LIMITED',
+        maxSupply,
+        atk: 8800, def: 8500,
+        customImage: uploadMainImg || null,
+        voiceAudio: uploadVoiceAudio || null,
+        bgSvg: uploadMainImg ? null : fallbackLayers.bgSvg,
+        fgSvg: uploadMainImg ? null : fallbackLayers.fgSvg
+      });
+      await saveGameState();
+      document.getElementById('custom-card-form').reset();
+      uploadMainImg = null;
+      uploadVoiceAudio = null;
+      handleRaritySelectChange();
+      updateAllUI();
+      showToast(`🎉 Đã thêm "${name}"!`);
+    }
+
+    async function claimDailyLogin() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (gameState.lastDailyDate === today) {
+        showToast('⏳ Đã nhận quà hôm nay!');
+        return;
+      }
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+      const yStr = yesterday.toISOString().slice(0, 10);
+      if (gameState.lastDailyDate === yStr) gameState.stats.dailyStreak = (gameState.stats.dailyStreak || 0) + 1;
+      else gameState.stats.dailyStreak = 1;
+      gameState.lastDailyDate = today;
+      gameState.currencies.normalTickets += 12;
+      gameState.currencies.limitedTickets += 9;
+      gameState.currencies.stardust += 280;
+      await saveGameState();
+      updateAllUI();
+      checkAchievements();
+      sfx.playSparkleShimmer(1.2);
+      showToast(`🎁 Điểm danh (streak ${gameState.stats.dailyStreak}): +12🎫 +9🎟️ +280✨!`);
+    }
+
+    async function quickExchangeTicket(type, cost) {
+      if (gameState.currencies.stardust < cost) {
+        showToast(`❌ Cần ${cost}✨!`);
+        return;
+      }
+      gameState.currencies.stardust -= cost;
+      if (type === 'LIMITED') gameState.currencies.limitedTickets += 1;
+      else gameState.currencies.normalTickets += 1;
+      await saveGameState();
+      updateAllUI();
+      sfx.playFlip('RARE');
+      showToast(`✅ +1 ${type === 'LIMITED' ? '🎟️' : '🎫'}!`);
+    }
+
+    function openShopModal() { document.getElementById('shop-modal').classList.remove('hidden'); }
+    function closeShopModal() { document.getElementById('shop-modal').classList.add('hidden'); }
+
+    async function buyShopItem(type, qty, cost) {
+      if (gameState.currencies.stardust < cost) {
+        showToast(`❌ Cần ${cost}✨!`);
+        return;
+      }
+      gameState.currencies.stardust -= cost;
+      if (type === 'NORMAL') gameState.currencies.normalTickets += qty;
+      else if (type === 'LIMITED') gameState.currencies.limitedTickets += qty;
+      else if (type === 'GRADE') gameState.currencies.gradeVouchers += qty;
+      await saveGameState();
+      updateAllUI();
+      sfx.playFlip('RARE');
+      showToast(`🛒 Đã mua thành công!`);
+      closeShopModal();
+    }
+
+    async function toggleSandboxMode() {
+      gameState.sandboxMode = !gameState.sandboxMode;
+      if (gameState.sandboxMode) gameState.stats.sandboxUsed = true;
+      await saveGameState();
+      updateAllUI();
+      checkAchievements();
+      showToast(gameState.sandboxMode ? '⚡ Sandbox BẬT — miễn phí vô hạn' : '🔒 Sandbox TẮT');
+    }
+
+    function toggleSkipAnim() {
+      gameState.skipAnim = !gameState.skipAnim;
+      document.body.classList.toggle('skip-anim', gameState.skipAnim);
+      const btn = document.getElementById('skip-btn');
+      btn.className = gameState.skipAnim
+        ? 'px-1.5 py-0.5 rounded text-[10px] font-mono-code font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40 transition'
+        : 'px-1.5 py-0.5 rounded text-[10px] font-mono-code font-bold text-slate-400 hover:text-amber-300 transition';
+      showToast(gameState.skipAnim ? '⏩ Đã bật Skip Animation' : '🎬 Animation đầy đủ');
+      saveGameState();
+    }
+
+    function exportSaveData() {
+      const blob = new Blob([JSON.stringify(gameState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `anime-gacha-pro-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('📤 Đã xuất file!');
+    }
+
+    function importSaveData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed.cards || !Array.isArray(parsed.inventory)) throw new Error('Invalid');
+          gameState = { ...gameState, ...parsed };
+          await saveGameState();
+          updateAllUI();
+          showToast('📥 Khôi phục thành công!');
+        } catch (err) {
+          showToast('❌ File sai định dạng!');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function openResetConfirmModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
+    function closeResetConfirmModal() { document.getElementById('reset-modal').classList.add('hidden'); }
+
+    async function executeFullReset() {
+      gameState.mintedCounts = {};
+      gameState.inventory = [];
+      gameState.showcase = [null, null, null];
+      gameState.history = [];
+      gameState.currencies = { normalTickets: 25, limitedTickets: 18, stardust: 600, gradeVouchers: 0 };
+      gameState.pity = { LIMITED_BANNER: { count: 0, guaranteedRateUp: false }, STANDARD_BANNER: { count: 0, guaranteedRateUp: false } };
+      gameState.lastDailyDate = null;
+      gameState.stats = { totalPulls: 0, limitedPulled: 0, uniquePulled: 0, gradedCount: 0, auctionWins: 0, lastOneCount: 0, dailyStreak: 0, sandboxUsed: false };
+      gameState.achievements = {};
+      generateFreshBlindboxTray();
+      await saveGameState();
+      closeResetConfirmModal();
+      resetToPackStage();
+      updateAllUI();
+      showToast('🔄 Đã reset toàn bộ!');
+    }
+
+    function checkAchievements(silent = false) {
+      let newlyUnlocked = 0;
+      ACHIEVEMENTS.forEach(ach => {
+        if (gameState.achievements[ach.id]) return;
+        if (ach.check(gameState)) {
+          gameState.achievements[ach.id] = { unlockedAt: new Date().toISOString() };
+          newlyUnlocked++;
+          if (ach.reward.stardust) gameState.currencies.stardust += ach.reward.stardust;
+          if (ach.reward.normalTickets) gameState.currencies.normalTickets += ach.reward.normalTickets;
+          if (ach.reward.limitedTickets) gameState.currencies.limitedTickets += ach.reward.limitedTickets;
+          if (!silent) {
+            sfx.playAchievement();
+            showAchievementToast(ach);
+          }
+        }
+      });
+      if (newlyUnlocked > 0) saveGameState();
+      renderAchievements();
+    }
+
+    function showAchievementToast(ach) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'ach-toast px-4 py-3 rounded-2xl text-white text-xs font-bold shadow-2xl backdrop-blur-md transition-all transform translate-y-2 opacity-0 pointer-events-auto';
+      el.innerHTML = `
+        <div class="flex items-center gap-2">
+          <span class="text-xl">${ach.icon}</span>
+          <div>
+            <div class="text-amber-300 font-black">THÀNH TỰU MỚI!</div>
+            <div>${ach.name}</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">${ach.desc}</div>
+          </div>
+        </div>`;
+      container.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 4500);
+    }
+
+    function renderAchievements() {
+      const grid = document.getElementById('achievements-grid');
+      if (!grid) return;
+      const unlocked = Object.keys(gameState.achievements || {}).length;
+      document.getElementById('ach-unlocked-count').textContent = `${unlocked} / ${ACHIEVEMENTS.length}`;
+      grid.innerHTML = ACHIEVEMENTS.map(ach => {
+        const isUnlocked = !!gameState.achievements[ach.id];
+        return `
+          <div class="glass-panel rounded-2xl p-4 border ${isUnlocked ? 'border-amber-400/40 bg-amber-500/5' : 'border-white/10 opacity-70'} flex items-start gap-3">
+            <div class="text-3xl ${isUnlocked ? '' : 'grayscale opacity-50'}">${ach.icon}</div>
+            <div class="flex-1">
+              <div class="font-black text-sm ${isUnlocked ? 'text-amber-200' : 'text-slate-300'}">${ach.name}</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">${ach.desc}</div>
+              ${isUnlocked ? `<div class="text-[10px] text-emerald-400 mt-1 font-mono-code">✓ Đã mở khóa</div>` : `<div class="text-[10px] text-slate-500 mt-1">Chưa hoàn thành</div>`}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    /* ========================================================================
+       12. NAV + UI + PARTICLES
+       ======================================================================== */
+    function switchTab(tabName) {
+      ['summon', 'blindbox', 'grading', 'auction', 'vault', 'studio', 'achievements'].forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        if (view) view.classList.add('hidden');
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (btn) {
+          btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-md');
+          btn.classList.add('text-slate-400');
+        }
+      });
+      const view = document.getElementById(`view-${tabName}`);
+      if (view) view.classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-md');
+        activeBtn.classList.remove('text-slate-400');
+      }
+      if (tabName === 'blindbox') renderBlindboxGrid();
+      if (tabName === 'grading') renderGradingLab();
+      if (tabName === 'auction') renderConsignInventory();
+      if (tabName === 'vault') renderVault();
+      if (tabName === 'studio') renderStudioRoster();
+      if (tabName === 'achievements') renderAchievements();
+    }
+
+    function toggleBGM() {
+      const playing = sfx.toggleBGM();
+      const btn = document.getElementById('bgm-btn');
+      btn.className = playing
+        ? 'px-1.5 py-0.5 rounded text-[10px] font-mono-code font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 transition'
+        : 'px-1.5 py-0.5 rounded text-[10px] font-mono-code font-bold text-slate-400 hover:text-cyan-300 transition';
+      showToast(playing ? '🎵 BGM bật' : '🔇 BGM tắt');
+    }
+
+    function toggleMute() {
+      sfx.muted = !sfx.muted;
+      if (sfx.masterGain) sfx.masterGain.gain.setValueAtTime(sfx.muted ? 0 : sfx.volume, sfx.ctx.currentTime);
+      document.getElementById('mute-btn').textContent = sfx.muted ? '🔇' : '🔊';
+    }
+
+    function handleVolumeChange(val) {
+      const vol = Number(val) / 100;
+      sfx.setVolume(vol);
+      if (vol > 0 && sfx.muted) {
+        sfx.muted = false;
+        document.getElementById('mute-btn').textContent = '🔊';
+      }
+    }
+
+    function updatePityUI() {
+      const pityState = gameState.pity[activeBanner];
+      document.getElementById('ui-pity-count').textContent = pityState.count;
+      document.getElementById('ui-pity-bar').style.width = `${Math.min(100, (pityState.count / 80) * 100)}%`;
+      document.getElementById('banner-guarantee-pill').textContent = pityState.guaranteedRateUp
+        ? '🛡️ BẢO HIỂM 100% RATE-UP'
+        : '🎲 50/50';
+      const softStatus = document.getElementById('ui-soft-pity-status');
+      if (pityState.count >= 65) {
+        softStatus.textContent = '🔥 SOFT PITY!';
+        softStatus.className = 'text-amber-300 font-bold animate-pulse';
+      } else {
+        softStatus.textContent = 'Tỷ lệ chuẩn';
+        softStatus.className = 'text-emerald-400';
+      }
+    }
+
+    function renderStudioRoster() {
+      const list = document.getElementById('studio-roster-list');
+      list.innerHTML = gameState.cards.map(c => {
+        const minted = getMintedCount(c.id);
+        const supplyText = c.maxSupply ? `${minted}/${c.maxSupply}` : '∞';
+        return `
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950/70 border border-white/10 text-xs">
+            <div class="truncate pr-2">
+              <span class="font-bold text-white">${c.name}</span>
+              <span class="ml-1.5 font-mono-code text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-slate-300">${c.rarity}</span>
+            </div>
+            <span class="font-mono-code text-teal-300 shrink-0">${supplyText}</span>
+          </div>`;
+      }).join('');
+    }
+
+    function updateAllUI() {
+      document.getElementById('nav-owned-count').textContent = gameState.inventory.length;
+      document.getElementById('ui-normal-tickets').textContent = gameState.sandboxMode ? '∞' : gameState.currencies.normalTickets;
+      document.getElementById('ui-limited-tickets').textContent = gameState.sandboxMode ? '∞' : gameState.currencies.limitedTickets;
+      document.getElementById('ui-stardust').textContent = gameState.sandboxMode ? '∞' : gameState.currencies.stardust;
+
+      const sbDot = document.getElementById('sandbox-dot');
+      const sbLabel = document.getElementById('sandbox-label');
+      const sbBtn = document.getElementById('sandbox-btn');
+      if (gameState.sandboxMode) {
+        sbDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
+        sbLabel.textContent = 'BẬT';
+        sbBtn.className = 'px-2.5 py-1.5 rounded-xl border text-[11px] font-bold transition flex items-center gap-1 bg-amber-500/20 border-amber-400/50 text-amber-200';
+      } else {
+        sbDot.className = 'w-2 h-2 rounded-full bg-slate-500';
+        sbLabel.textContent = 'TẮT';
+        sbBtn.className = 'px-2.5 py-1.5 rounded-xl border text-[11px] font-bold transition flex items-center gap-1 bg-slate-900/90 border-white/15 text-slate-300';
+      }
+
+      const uniqueLeft = gameState.cards.filter(c => c.rarity === 'UNIQUE').reduce((acc, c) => acc + Math.max(0, c.maxSupply - getMintedCount(c.id)), 0);
+      const limitedLeft = gameState.cards.filter(c => c.rarity === 'LIMITED').reduce((acc, c) => acc + Math.max(0, c.maxSupply - getMintedCount(c.id)), 0);
+      document.getElementById('active-limited-summary').textContent = `Còn ${uniqueLeft} thẻ 1/1 • ${limitedLeft} Limited`;
+
+      updatePityUI();
+      renderBlindboxGrid();
+      renderGradingLab();
+      renderVault();
+      renderStudioRoster();
+      renderAchievements();
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'px-4 py-3 rounded-2xl bg-slate-900/95 border border-white/15 text-white text-xs font-bold shadow-2xl backdrop-blur-md transition-all transform translate-y-2 opacity-0';
+      el.textContent = msg;
+      container.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function spawnShockwave(x, y, color) {
+      const ring = document.createElement('div');
+      ring.className = 'shockwave-ring';
+      ring.style.left = x + 'px';
+      ring.style.top = y + 'px';
+      ring.style.borderStyle = 'solid';
+      ring.style.borderColor = color;
+      ring.style.boxShadow = `0 0 36px ${color}, inset 0 0 24px ${color}`;
+      document.body.appendChild(ring);
+      setTimeout(() => ring.remove(), 750);
+    }
+
+    const pCanvas = document.getElementById('particle-canvas');
+    const pCtx = pCanvas.getContext('2d');
+    let particles = [];
+
+    function resizeParticleCanvas() {
+      pCanvas.width = window.innerWidth;
+      pCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeParticleCanvas);
+    resizeParticleCanvas();
+
+    function spawnParticles(x, y, color, count = 40) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2 + Math.random() * 8.5;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.5,
+          size: 2 + Math.random() * 4.2,
+          color: i % 3 === 0 ? '#ffffff' : color,
+          alpha: 1,
+          decay: 0.016 + Math.random() * 0.02
+        });
+      }
+    }
+
+    function animateParticles() {
+      pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.14;
+        p.alpha -= p.decay;
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        pCtx.save();
+        pCtx.globalAlpha = p.alpha;
+        pCtx.fillStyle = p.color;
+        pCtx.shadowBlur = 9;
+        pCtx.shadowColor = p.color;
+        pCtx.beginPath();
+        pCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        pCtx.fill();
+        pCtx.restore();
+      }
+      requestAnimationFrame(animateParticles);
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        const flipBtn = document.getElementById('btn-flip-all');
+        if (flipBtn && !flipBtn.classList.contains('hidden')) flipAllCards();
+      }
+      if (e.key === '1') initiateSummon(1);
+      if (e.key === '5') initiateSummon(5);
+      if (e.key === '0') initiateSummon(10);
+    });
+
+    window.onload = () => {
+      animateParticles();
+      initApp();
+      if (gameState.skipAnim) document.body.classList.add('skip-anim');
+    };
+  </script>
+</body>
+</html>
