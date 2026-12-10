@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ANIME GACHA // COLLECTOR PRO — ASTRAL EDITION 3.1</title>
+  <title>ANIME GACHA // COLLECTOR PRO — ASTRAL EDITION 3.2 — TRADING CARD</title>
   <style>
 /*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
 @layer properties;
@@ -3379,6 +3379,13 @@ button:not(:disabled){cursor:pointer}button:disabled{cursor:default;opacity:.6}
 #particle-canvas,#flash-overlay{pointer-events:none!important}
 #tear-zone{touch-action:pan-y} .card-tilt-wrapper{touch-action:pan-y}
 @media(max-width:640px){header{position:relative!important}header nav{overflow-x:auto;justify-content:flex-start;scrollbar-width:thin}#app-wrapper{overflow-x:clip} .glass-panel{backdrop-filter:none;-webkit-backdrop-filter:none}}
+</style><style id="trading-card-v32">
+.tc-face.card-tilt-wrapper{--metal:#aeb9c7;--dark:#334155;--light:#e2e8f0;display:flex;flex-direction:column;justify-content:initial;gap:0;padding:3.2%;border:1px solid var(--metal);border-radius:5%;background:linear-gradient(145deg,var(--light),var(--dark) 25%,var(--metal) 47%,#151b26 70%,var(--light));box-shadow:0 8px 20px #0009,inset 0 0 0 2px #ffffff55;container-type:inline-size;isolation:isolate}
+.tc-face.rarity-RARE{--metal:#72b8ee;--dark:#183659;--light:#d1edff}.tc-face.rarity-SR{--metal:#b39ae8;--dark:#39265b;--light:#f0d9ff}.tc-face.rarity-LIMITED{--metal:#58dfc6;--dark:#123c49;--light:#e1fff0}.tc-face.rarity-UNIQUE{--metal:#dbab53;--dark:#604017;--light:#fff1bc;box-shadow:0 0 20px #e7b85b70,0 8px 25px #000b;animation:none}
+.tc-face::after{inset:1.5%;border-color:#fff6;border-radius:4%;z-index:28}.tc-head{position:relative;z-index:24;background:linear-gradient(110deg,#101722,#273344 60%,#141921);color:#fff7e8;flex:0 0 14%;min-height:0;border:1px solid var(--metal);border-radius:5px 5px 0 0;padding:3% 4%;display:flex;justify-content:space-between;align-items:center;gap:4%}.tc-name{font-weight:900;font-size:clamp(9px,7.7cqw,22px);line-height:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.015em}.tc-sub{font-size:clamp(6px,4.1cqw,11px);color:#c7d2e2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2;margin-top:3%}.tc-rank{font-weight:900;font-size:clamp(7px,5.2cqw,14px);color:var(--light);border:1px solid var(--metal);padding:2% 3%;border-radius:4px;flex-shrink:0;text-align:center}
+.tc-art{position:relative;flex:1 1 0;min-height:0;overflow:hidden;background:#0b1220;border-left:1px solid var(--metal);border-right:1px solid var(--metal)}.tc-art .parallax-bg,.tc-art .parallax-fg{position:absolute;inset:0;width:100%;height:100%}.tc-art>img{object-fit:cover;object-position:center}.tc-art-shade{position:absolute;inset:0;background:linear-gradient(180deg,#0002,transparent 28%,transparent 67%,#02050dc9);pointer-events:none}.tc-print{position:absolute;bottom:4%;left:4%;right:4%;display:flex;align-items:end;justify-content:space-between;gap:2%;z-index:24;color:#fff}.tc-print .serial-badge{font-size:clamp(6px,4.7cqw,13px);padding:3% 4%;line-height:1;white-space:nowrap;border-radius:3px}.tc-stamp{border:1px solid var(--light);border-radius:50%;width:17%;aspect-ratio:1;display:grid;place-items:center;color:var(--light);font-size:clamp(8px,8cqw,23px);background:#101624a8}
+.tc-info{position:relative;z-index:24;flex:0 0 27%;min-height:0;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#f1eee5,#bfc6ca);color:#172334;border:1px solid var(--metal);padding:3% 4%;border-radius:0 0 5px 5px;overflow:hidden}.tc-info-title{font-size:clamp(7px,5.2cqw,15px);font-weight:900;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tc-flavor{font-family:Georgia,serif;font-style:italic;font-size:clamp(6px,4.3cqw,12px);line-height:1.1;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:#354456}.tc-stats{display:flex;justify-content:space-between;gap:3%;font-size:clamp(7px,5.3cqw,14px);font-weight:900;border-top:1px solid #47556955;padding-top:2%;line-height:1;white-space:nowrap}.tc-id{font-family:monospace;font-size:clamp(5px,3.4cqw,9px);color:#485363;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-face .holo-foil{z-index:21;opacity:.08;mix-blend-mode:screen;inset:15% 3% 28%;border-radius:0}.tc-face.rarity-LIMITED .holo-foil,.tc-face.rarity-UNIQUE .holo-foil{opacity:.28}.tc-face:hover .holo-foil,.tc-face.active-tilt .holo-foil{opacity:.5}.tc-face .holo-glitter{z-index:22;opacity:0;inset:15% 3% 28%}.tc-face.rarity-LIMITED .holo-glitter,.tc-face.rarity-UNIQUE .holo-glitter{opacity:.26}.tc-face .card-glare{z-index:26;opacity:0}.tc-face:hover .card-glare,.tc-face.active-tilt .card-glare{opacity:.5}.tc-roster-btn{border:1px solid #a84f67;border-radius:8px;padding:8px 10px;color:#ffc1ce;background:#692b3e55;font-size:11px;font-weight:800;white-space:nowrap;min-height:36px}.tc-roster-btn.restore{border-color:#448c78;color:#aff4d8;background:#285b4e55}@media(prefers-reduced-motion:reduce){.tc-face .holo-foil{animation:none}}
 </style></head>
 <body class="cyber-grid selection:bg-indigo-500 selection:text-white">
 <noscript><div style="background:#291b12;color:#ffe7a4;padding:16px;font:14px system-ui;line-height:1.5">Trình xem này không chạy JavaScript. Hãy mở game bằng trình duyệt hoặc ứng dụng HTML hỗ trợ JavaScript. Không thể chơi trực tiếp trong chế độ xem trước tệp.</div></noscript>
@@ -3886,7 +3893,7 @@ button:not(:disabled){cursor:pointer}button:disabled{cursor:default;opacity:.6}
           </div>
           <div class="glass-panel rounded-3xl p-6 flex-1">
             <h3 class="text-sm font-black text-white uppercase tracking-wider mb-3">Danh Sách Pool</h3>
-            <div id="studio-roster-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+            <p class="text-xs text-slate-400 mb-3">Xóa khỏi pool không mất thẻ đã sở hữu. Có thể khôi phục bất cứ lúc nào.</p><div id="studio-roster-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
           </div>
         </div>
       </div>
@@ -4699,8 +4706,8 @@ button:not(:disabled){cursor:pointer}button:disabled{cursor:default;opacity:.6}
       const seriesTag = document.getElementById('pack-series-tag');
       if (bannerKey === 'LIMITED_BANNER') {
         badgeEl.textContent = 'RATE-UP • 50/50';
-        titleEl.textContent = 'Nhật Thực Vĩnh Hằng // AMATERASU (1/1) & KAGURA';
-        descEl.innerHTML = 'Tăng tỷ lệ <span class="text-amber-300 font-bold">AMATERASU (1/1)</span> & <span class="text-teal-300 font-bold">KAGURA</span>. Soft Pity từ <b class="text-white">65</b>, Hard Pity <b class="text-white">80</b>.';
+        titleEl.textContent='ASTRAL ARCHIVE // '+(activeRoster().filter(c=>c.isRateUp&&isCardAvailable(c)).slice(0,2).map(c=>c.name.split(' // ')[0]).join(' & ')||'BANNER GIỚI HẠN');
+        descEl.textContent='Rate-up theo nhân vật đang hoạt động. Soft Pity từ 65, Hard Pity 80 nếu còn thẻ hiếm.';
         seriesTag.textContent = 'LIMITED RATE-UP';
       } else {
         badgeEl.textContent = 'STANDARD ARCHIVE';
@@ -4717,11 +4724,11 @@ button:not(:disabled){cursor:pointer}button:disabled{cursor:default;opacity:.6}
       gameState.stats.totalPulls = (gameState.stats.totalPulls || 0) + 1;
       const currentPity = pityState.count;
 
-      const availableUnique = gameState.cards.filter(c => c.rarity === 'UNIQUE' && isCardAvailable(c));
-      const availableLimited = gameState.cards.filter(c => c.rarity === 'LIMITED' && isCardAvailable(c));
-      const availableSR = gameState.cards.filter(c => c.rarity === 'SR');
-      const availableRare = gameState.cards.filter(c => c.rarity === 'RARE');
-      const availableNormal = gameState.cards.filter(c => c.rarity === 'NORMAL');
+      const availableUnique = activeRoster().filter(c => c.rarity === 'UNIQUE' && isCardAvailable(c));
+      const availableLimited = activeRoster().filter(c => c.rarity === 'LIMITED' && isCardAvailable(c));
+      const availableSR = availableRoster().filter(c => c.rarity === 'SR');
+      const availableRare = availableRoster().filter(c => c.rarity === 'RARE');
+      const availableNormal = availableRoster().filter(c => c.rarity === 'NORMAL');
 
       let highChance = 12.5;
       if (currentPity >= 80) highChance = 100.0;
@@ -4751,6 +4758,7 @@ button:not(:disabled){cursor:pointer}button:disabled{cursor:default;opacity:.6}
                 chosenRarity === 'SR' ? availableSR :
                 chosenRarity === 'RARE' ? availableRare : availableNormal;
 
+      if(!pool.length){pool=availableSR.length?availableSR:availableRare.length?availableRare:availableNormal.length?availableNormal:availableLimited.length?availableLimited:availableUnique;chosenRarity=pool[0].rarity;if(['LIMITED','UNIQUE'].includes(chosenRarity))pityState.count=0;}
       let selectedCard = pool[Math.floor(Math.random() * pool.length)];
 
       if ((chosenRarity === 'UNIQUE' || chosenRarity === 'LIMITED') && activeBanner === 'LIMITED_BANNER') {
@@ -4829,6 +4837,7 @@ button:not(:disabled){cursor:pointer}button:disabled{cursor:default;opacity:.6}
     async function initiateSummon(count = 5) {
       if (!astralReady || summonBusy || document.getElementById('pack-stage').classList.contains('hidden')) return;
       ensureFarm();
+      const pool=availableRoster();const capacity=pool.some(c=>c.maxSupply==null)?Infinity:pool.reduce((n,c)=>n+Math.max(0,c.maxSupply-getMintedCount(c.id)),0);if(capacity<count){showToast('Pool không đủ thẻ. Thêm hoặc khôi phục nhân vật trong Studio.');return;}
       const isLimBanner = activeBanner === 'LIMITED_BANNER';
       const ticketKey = isLimBanner ? 'limitedTickets' : 'normalTickets';
       const ticketIcon = isLimBanner ? '🎟️' : '🎫';
@@ -5017,7 +5026,7 @@ button:not(:disabled){cursor:pointer}button:disabled{cursor:default;opacity:.6}
         item.shatterDone = true;
         flipper.classList.add('is-flipped');
         const frontEl = document.getElementById(`reveal-front-${idx}`);
-        const fakeNormal = DEFAULT_CARDS.find(c => c.rarity === 'NORMAL');
+        const fakeNormal = activeRoster().find(c => c.rarity === 'NORMAL') || card;
         frontEl.innerHTML = buildCardMarkup(fakeNormal, null);
         setTimeout(() => {
           sfx.playGlassShatter();
@@ -5160,25 +5169,10 @@ button:not(:disabled){cursor:pointer}button:disabled{cursor:default;opacity:.6}
     /* ========================================================================
        6. BLINDBOX
        ======================================================================== */
-    function generateFreshBlindboxTray() {
-      const availableHigh = gameState.cards.filter(c => (c.rarity === 'UNIQUE' || c.rarity === 'LIMITED') && isCardAvailable(c));
-      const srPool = gameState.cards.filter(c => c.rarity === 'SR');
-      const rarePool = gameState.cards.filter(c => c.rarity === 'RARE');
-      const normPool = gameState.cards.filter(c => c.rarity === 'NORMAL');
-      const boxes = [];
-      const prizeCard = availableHigh.length > 0 ? availableHigh[Math.floor(Math.random() * availableHigh.length)] : srPool[0];
-      boxes.push({ cardId: prizeCard.id, opened: false, shakenHint: null, instance: null });
-      for (let i = 0; i < 3; i++) boxes.push({ cardId: srPool[Math.floor(Math.random() * srPool.length)].id, opened: false, shakenHint: null, instance: null });
-      for (let i = 0; i < 3; i++) boxes.push({ cardId: rarePool[Math.floor(Math.random() * rarePool.length)].id, opened: false, shakenHint: null, instance: null });
-      for (let i = 0; i < 2; i++) boxes.push({ cardId: normPool[Math.floor(Math.random() * normPool.length)].id, opened: false, shakenHint: null, instance: null });
-      for (let i = boxes.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [boxes[i], boxes[j]] = [boxes[j], boxes[i]];
-      }
-      gameState.blindboxTray = { shakesRemaining: 2, boxes };
-    }
+    function generateFreshBlindboxTray(){const pool=availableRoster();if(!pool.length){gameState.blindboxTray=null;return;}const high=pool.filter(c=>['UNIQUE','LIMITED'].includes(c.rarity));const pick=t=>randomRosterCard(pool.filter(c=>c.rarity===t).length?pool.filter(c=>c.rarity===t):pool);const boxes=[randomRosterCard(high.length?high:pool),...Array.from({length:3},()=>pick('SR')),...Array.from({length:3},()=>pick('RARE')),...Array.from({length:2},()=>pick('NORMAL'))].map(c=>({cardId:c.id,opened:false,shakenHint:null,instance:null}));for(let i=boxes.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[boxes[i],boxes[j]]=[boxes[j],boxes[i]];}gameState.blindboxTray={shakesRemaining:2,boxes};}
 
     async function resetBlindboxTray(chargeCost = false) {
+ if(!availableRoster().length){showToast('Pool trống — thêm hoặc khôi phục nhân vật.');return;}
       if (chargeCost && !gameState.sandboxMode) {
         if (gameState.currencies.stardust < 50) {
           showToast('❌ Cần 50✨ để đổi khay!');
@@ -5194,14 +5188,15 @@ button:not(:disabled){cursor:pointer}button:disabled{cursor:default;opacity:.6}
 
     async function shakeBlindbox(idx) {
       const tray = gameState.blindboxTray;
-      const box = tray.boxes[idx];
-      if (box.opened || box.shakenHint) return;
+      const box = tray?.boxes[idx];
+ if (!box || box.opened || box.shakenHint) return;
+ if(!availableRoster().length){showToast('Pool trống.');return;}
       if (tray.shakesRemaining <= 0) {
         showToast('⚠️ Hết 2 lượt Lắc Thử!');
         return;
       }
       tray.shakesRemaining -= 1;
-      const card = gameState.cards.find(c => c.id === box.cardId) || gameState.cards[0];
+      const card = availableRoster().find(c => c.id === box.cardId) || randomRosterCard();if(!card)return;
       const isHeavy = card.rarity === 'UNIQUE' || card.rarity === 'LIMITED';
       const isMedium = card.rarity === 'SR';
       sfx.playBoxShake(isHeavy);
@@ -5219,8 +5214,7 @@ button:not(:disabled){cursor:pointer}button:disabled{cursor:default;opacity:.6}
 
     async function openBlindbox(idx) {
       const tray = gameState.blindboxTray;
-      const box = tray.boxes[idx];
-      if (box.opened) return;
+      const box = tray?.boxes[idx];if(!box||box.opened)return;const pool=availableRoster();if(!pool.length){showToast('Pool không còn thẻ khả dụng.');return;}
       if (!gameState.sandboxMode) {
         if (gameState.currencies.limitedTickets < 1) {
           showToast('❌ Cần 1 Vé Giới Hạn 🎟️!');
@@ -5228,18 +5222,15 @@ button:not(:disabled){cursor:pointer}button:disabled{cursor:default;opacity:.6}
         }
         gameState.currencies.limitedTickets -= 1;
       }
-      let card = gameState.cards.find(c => c.id === box.cardId) || gameState.cards[0];
-      if (!isCardAvailable(card)) card = gameState.cards.find(c => c.rarity === 'SR') || gameState.cards[0];
+      let card=pool.find(c=>c.id===box.cardId)||randomRosterCard(pool);
       box.opened = true;
       const instance = mintCardInstance(card, 'Khui Hộp Blindbox');
       box.instance = instance;
       const remainingClosed = tray.boxes.filter(b => !b.opened).length;
       let lastOneAwarded = null;
       if (remainingClosed === 0) {
-        const availableLim = gameState.cards.filter(c => (c.rarity === 'LIMITED' || c.rarity === 'UNIQUE') && isCardAvailable(c));
-        const bonusCard = availableLim.length > 0 ? availableLim[Math.floor(Math.random() * availableLim.length)] : gameState.cards.find(c => c.rarity === 'SR');
-        lastOneAwarded = { card: bonusCard, instance: mintCardInstance(bonusCard, 'Giải Chót LAST ONE') };
-        gameState.stats.lastOneCount = (gameState.stats.lastOneCount || 0) + 1;
+        const availableLim=availableRoster().filter(c=>['LIMITED','UNIQUE'].includes(c.rarity));
+        const bonusCard=randomRosterCard(availableLim.length?availableLim:availableRoster());if(bonusCard){lastOneAwarded={card:bonusCard,instance:mintCardInstance(bonusCard,'Giải Chót LAST ONE')};gameState.stats.lastOneCount=(gameState.stats.lastOneCount||0)+1;}
       }
       await saveGameState();
       updateAllUI();
@@ -5254,8 +5245,8 @@ button:not(:disabled){cursor:pointer}button:disabled{cursor:default;opacity:.6}
 
     function renderBlindboxGrid() {
       const tray = gameState.blindboxTray;
-      if (!tray) return;
-      document.getElementById('ui-blindbox-shakes').textContent = `${tray.shakesRemaining} / 2`;
+      if(!tray){document.getElementById('blindbox-grid').textContent='Pool trống. Thêm nhân vật trong Studio rồi tạo khay mới.';return;}
+ document.getElementById('ui-blindbox-shakes').textContent = `${tray.shakesRemaining} / 2`;
       const closedCount = tray.boxes.filter(b => !b.opened).length;
       const grid = document.getElementById('blindbox-grid');
       grid.innerHTML = tray.boxes.map((box, idx) => {
@@ -5429,8 +5420,7 @@ button:not(:disabled){cursor:pointer}button:disabled{cursor:default;opacity:.6}
 
     function spawnNewBotAuctionLot() {
       if (auctionInterval) clearInterval(auctionInterval);
-      const candidates = gameState.cards.filter(c => c.rarity === 'LIMITED' || c.rarity === 'SR' || c.rarity === 'UNIQUE');
-      const card = candidates[Math.floor(Math.random() * candidates.length)] || gameState.cards[0];
+      const candidates=availableRoster().filter(c=>['LIMITED','SR','UNIQUE'].includes(c.rarity));const card=randomRosterCard(candidates.length?candidates:availableRoster());if(!card){liveAuction=null;document.getElementById('auction-lot-card-slot').textContent='Pool trống';document.getElementById('auction-lot-meta').textContent='Thêm nhân vật trong Studio';document.getElementById('auction-timer-pill').textContent='CHƯA CÓ PHIÊN';return;}
       const serialNum = card.maxSupply ? Math.max(1, Math.floor(Math.random() * card.maxSupply) + 1) : null;
       const gradeRoll = Math.random();
       const grade = gradeRoll < 0.22 ? 'BGS 10 BLACK LABEL' : gradeRoll < 0.62 ? 'PSA 10 GEM MINT' : null;
@@ -5510,8 +5500,8 @@ button:not(:disabled){cursor:pointer}button:disabled{cursor:default;opacity:.6}
       liveAuction.ended = true;
       clearInterval(auctionInterval);
       sfx.playGavelSlam();
-      if (liveAuction.highestIsPlayer) {
-        if (!gameState.sandboxMode) gameState.currencies.stardust -= liveAuction.currentBid;
+      if(liveAuction.highestIsPlayer&&!liveAuction.card.archived&&isCardAvailable(liveAuction.card)&&(gameState.sandboxMode||gameState.currencies.stardust>=liveAuction.currentBid)){
+ if (!gameState.sandboxMode) gameState.currencies.stardust -= liveAuction.currentBid;
         const wonInstance = mintCardInstance(liveAuction.card, 'Thắng Đấu Giá AI');
         if (liveAuction.mockInstance.grade) {
           wonInstance.grade = liveAuction.mockInstance.grade;
@@ -5627,55 +5617,14 @@ button:not(:disabled){cursor:pointer}button:disabled{cursor:default;opacity:.6}
     }
 
     function buildCardMarkup(card, instance, dissolvedStardust = 0) {
-      let artHtml = '';
-      if (card.customImage) {
-        artHtml = `<img src="${card.customImage}" alt="${card.name}" class="parallax-bg w-full h-full object-cover" />`;
-      } else {
-        artHtml = `
-          <div class="parallax-bg absolute inset-0 w-full h-full">${card.bgSvg || ''}</div>
-          <div class="parallax-fg absolute inset-0 w-full h-full pointer-events-none">${card.fgSvg || ''}</div>`;
-      }
-      const dupeOverlay = dissolvedStardust > 0
-        ? `<div class="absolute bottom-2 right-2 z-20 px-2 py-0.5 rounded-md bg-amber-500/95 text-slate-950 font-mono-code text-[9px] font-black shadow-lg">TRÙNG → +${dissolvedStardust}✨</div>`
-        : '';
-      const innerCardHtml = `
-        <div class="card-tilt-wrapper rarity-${card.rarity} border-${card.rarity} bg-slate-950 flex flex-col justify-between select-none">
-          <div class="holo-foil"></div>
-          <div class="holo-glitter"></div>
-          <div class="card-glare"></div>
-          <div class="relative w-full h-[68%] overflow-hidden bg-slate-900">
-            ${artHtml}
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-black/30 pointer-events-none"></div>
-            <div class="absolute top-2 left-2 right-2 flex items-center justify-between gap-1 z-10">
-              ${formatSerialBadge(card, instance)}
-              ${card.voiceAudio ? `<span class="px-1.5 py-0.5 rounded bg-black/70 text-[9px] text-rose-300 border border-rose-400/30">🔊</span>` : ''}
-            </div>
-            ${dupeOverlay}
-          </div>
-          <div class="relative z-10 flex-1 px-2.5 py-2 bg-slate-950/95 flex flex-col justify-between border-t border-white/10">
-            <div>
-              <div class="font-black text-[11px] sm:text-xs text-white leading-tight line-clamp-1">${card.name}</div>
-              <div class="text-[9px] sm:text-[10px] text-slate-400 line-clamp-1 mt-0.5">${card.title || 'Anime Archive'}</div>
-            </div>
-            <div class="flex items-center justify-between pt-1 border-t border-white/10 font-mono-code text-[9px] sm:text-[10px]">
-              <span class="text-rose-300">ATK <b>${card.atk}</b></span>
-              <span class="text-sky-300">DEF <b>${card.def}</b></span>
-            </div>
-          </div>
-        </div>`;
-      if (instance && instance.grade) {
-        const isBlackLabel = instance.grade === 'BGS 10 BLACK LABEL';
-        return `
-          <div class="psa-slab ${isBlackLabel ? 'slab-BLACK_LABEL' : ''}">
-            <div class="slab-header-label ${isBlackLabel ? 'slab-label-BLACK_LABEL' : 'slab-label-PSA'}">
-              <span class="font-black truncate">${instance.grade}</span>
-              <span class="opacity-85 shrink-0">${instance.certId || 'CERT-99'}</span>
-            </div>
-            <div class="flex-1 min-h-0">${innerCardHtml}</div>
-          </div>`;
-      }
-      return innerCardHtml;
-    }
+ const esc=farmEscape,rarity=['NORMAL','RARE','SR','LIMITED','UNIQUE'].includes(card.rarity)?card.rarity:'NORMAL',parts=String(card.name||'Unknown').split(' // ');
+ const artHtml=card.customImage?`<img src="${esc(card.customImage)}" alt="${esc(card.name)}" class="parallax-bg" />`:`<div class="parallax-bg">${card.bgSvg||''}</div><div class="parallax-fg pointer-events-none">${card.fgSvg||''}</div>`;
+ const dupe=dissolvedStardust>0?`<span class="serial-badge text-amber-200">+${Number(dissolvedStardust)} ✨</span>`:'';
+ const symbols={NORMAL:'✦',RARE:'◇',SR:'✧',LIMITED:'◆',UNIQUE:'★'};
+ const serial=card.maxSupply&&!instance?.serialNumber?`<span class="serial-badge">PRINT / ${esc(card.maxSupply)}</span>`:formatSerialBadge(card,instance);
+ const inner=`<div class="card-tilt-wrapper tc-face rarity-${rarity} border-${rarity} select-none"><div class="holo-foil"></div><div class="holo-glitter"></div><div class="card-glare"></div><div class="tc-head"><div style="min-width:0;flex:1"><div class="tc-name">${esc(parts[0])}</div><div class="tc-sub">${esc(parts.slice(1).join(' // ')||card.title||'ASTRAL ARCHIVE')}</div></div><div class="tc-rank">${esc(rarity==='NORMAL'?'N':rarity==='RARE'?'R':rarity==='LIMITED'?'LTD':rarity==='UNIQUE'?'1/1':rarity)}</div></div><div class="tc-art">${artHtml}<div class="tc-art-shade"></div><div class="tc-print">${dupe||serial}<span class="tc-stamp">${symbols[rarity]}</span></div></div><div class="tc-info"><div class="tc-info-title">${esc(card.title||'Astral Collection')}</div><div class="tc-flavor">${esc(card.quote||'Astral Archive • Collector Series')}</div><div class="tc-stats"><span>ATK ${esc(card.atk??0)}</span><span>DEF ${esc(card.def??0)}</span></div><div class="tc-id">AGF · ${esc(String(card.id||'').replace(/^card_/,'').toUpperCase())} · 2026</div></div></div>`;
+ if(instance&&instance.grade){const black=instance.grade==='BGS 10 BLACK LABEL';return `<div class="psa-slab ${black?'slab-BLACK_LABEL':''}"><div class="slab-header-label ${black?'slab-label-BLACK_LABEL':'slab-label-PSA'}"><span class="font-black truncate">${esc(instance.grade)}</span><span class="opacity-85 shrink-0">${esc(instance.certId||'CERT')}</span></div><div class="flex-1 min-h-0">${inner}</div></div>`;}return inner;
+ }
 
     function attach3DTiltHandlers(container) {
       const cards = container.querySelectorAll('.card-tilt-wrapper');
@@ -5842,7 +5791,7 @@ button:not(:disabled){cursor:pointer}button:disabled{cursor:default;opacity:.6}
 
     function openLedgerModal() {
       const content = document.getElementById('ledger-modal-content');
-      const limitedCards = gameState.cards.filter(c => c.rarity === 'UNIQUE' || c.rarity === 'LIMITED');
+      const limitedCards = activeRoster().filter(c => c.rarity === 'UNIQUE' || c.rarity === 'LIMITED');
       content.innerHTML = limitedCards.map(card => {
         const minted = getMintedCount(card.id);
         const max = card.maxSupply;
@@ -5964,7 +5913,7 @@ button:not(:disabled){cursor:pointer}button:disabled{cursor:default;opacity:.6}
         bgSvg: uploadMainImg ? null : fallbackLayers.bgSvg,
         fgSvg: uploadMainImg ? null : fallbackLayers.fgSvg
       });
-      await saveGameState();
+      if(!gameState.blindboxTray)generateFreshBlindboxTray();await saveGameState();selectBanner(activeBanner);
       document.getElementById('custom-card-form').reset();
       uploadMainImg = null;
       uploadVoiceAudio = null;
@@ -6232,21 +6181,19 @@ button:not(:disabled){cursor:pointer}button:disabled{cursor:default;opacity:.6}
       }
     }
 
-    function renderStudioRoster() {
-      const list = document.getElementById('studio-roster-list');
-      list.innerHTML = gameState.cards.map(c => {
-        const minted = getMintedCount(c.id);
-        const supplyText = c.maxSupply ? `${minted}/${c.maxSupply}` : '∞';
-        return `
-          <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950/70 border border-white/10 text-xs">
-            <div class="truncate pr-2">
-              <span class="font-bold text-white">${c.name}</span>
-              <span class="ml-1.5 font-mono-code text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-slate-300">${c.rarity}</span>
-            </div>
-            <span class="font-mono-code text-teal-300 shrink-0">${supplyText}</span>
-          </div>`;
-      }).join('');
-    }
+    function activeRoster(){return gameState.cards.filter(c=>!c.archived);}
+ function availableRoster(){return activeRoster().filter(isCardAvailable);}
+ function randomRosterCard(pool=availableRoster()){return pool[Math.floor(Math.random()*pool.length)];}
+ let rosterBusy=false;
+ async function toggleRosterArchive(index){
+ if(rosterBusy||summonBusy)return;const card=gameState.cards[index];if(!card)return;const restore=!!card.archived;
+ if(!restore&&!confirm('Xóa '+card.name+' khỏi pool triệu hồi, blindbox và đấu giá mới? Thẻ đã sở hữu, serial và lịch sử vẫn giữ nguyên.'))return;
+ rosterBusy=true;try{card.archived=!restore;const pool=availableRoster(),tray=gameState.blindboxTray;
+ if(tray?.boxes)for(const b of tray.boxes){if(!b.opened&&b.cardId===card.id&&!restore){const next=randomRosterCard(pool);b.cardId=next?.id||null;b.shakenHint=null;}}
+ if(!restore&&liveAuction&&!liveAuction.ended&&liveAuction.card.id===card.id){liveAuction.ended=true;clearInterval(auctionInterval);updateAuctionUI();appendAuctionFeed('Phiên đã hủy do nhân vật rời pool. Không trừ Stardust.');}
+ if(!tray&&pool.length)generateFreshBlindboxTray();await saveGameState();updateAllUI();selectBanner(activeBanner);showToast(restore?'Đã khôi phục nhân vật':'Đã xóa khỏi pool — kho thẻ được giữ nguyên');}finally{rosterBusy=false;}}
+ function renderStudioRoster(){const list=document.getElementById('studio-roster-list');list.innerHTML=gameState.cards.map((c,i)=>{const minted=getMintedCount(c.id),owned=gameState.inventory.filter(x=>x.cardId===c.id).length,supply=c.maxSupply?`${minted}/${c.maxSupply}`:'∞';return `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/70 border border-white/10 text-xs" style="opacity:${c.archived?.7:1}"><div style="flex:1;min-width:0"><div class="font-bold text-white truncate">${farmEscape(c.name)}</div><div class="text-slate-400 mt-1">${farmEscape(c.rarity)} · ${supply} · Kho: ${owned}${c.archived?' · ĐÃ XÓA KHỎI POOL':''}</div></div><button type="button" class="tc-roster-btn ${c.archived?'restore':''}" onclick="toggleRosterArchive(${i})">${c.archived?'Khôi phục':'Xóa'}</button></div>`;}).join('')||'<p>Chưa có nhân vật.</p>';}
+ 
 
     function updateAllUI() {
       document.getElementById('nav-owned-count').textContent = gameState.inventory.length;
@@ -6267,8 +6214,8 @@ button:not(:disabled){cursor:pointer}button:disabled{cursor:default;opacity:.6}
         sbBtn.className = 'px-2.5 py-1.5 rounded-xl border text-[11px] font-bold transition flex items-center gap-1 bg-slate-900/90 border-white/15 text-slate-300';
       }
 
-      const uniqueLeft = gameState.cards.filter(c => c.rarity === 'UNIQUE').reduce((acc, c) => acc + Math.max(0, c.maxSupply - getMintedCount(c.id)), 0);
-      const limitedLeft = gameState.cards.filter(c => c.rarity === 'LIMITED').reduce((acc, c) => acc + Math.max(0, c.maxSupply - getMintedCount(c.id)), 0);
+      const uniqueLeft = activeRoster().filter(c => c.rarity === 'UNIQUE').reduce((acc, c) => acc + Math.max(0, c.maxSupply - getMintedCount(c.id)), 0);
+      const limitedLeft = activeRoster().filter(c => c.rarity === 'LIMITED').reduce((acc, c) => acc + Math.max(0, c.maxSupply - getMintedCount(c.id)), 0);
       document.getElementById('active-limited-summary').textContent = `Còn ${uniqueLeft} thẻ 1/1 • ${limitedLeft} Limited`;
 
       updatePityUI();
